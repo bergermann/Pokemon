@@ -80,7 +80,7 @@ function loadChunk!(game::GameState,target::Integer,cx::Integer,cy::Integer)
     return
 end
 
-loadChunk!(game::GameState,target::Int,chunk::Position) =
+loadChunk!(game::GameState,target::Int,chunk::Pos) =
     loadChunk!(game,target,chunk[1],chunk[2])
 
 function loadChunksAll!(game::GameState; reset::Bool=true)
@@ -206,28 +206,15 @@ function loadNPCs!(game::GameState,target::Integer,cx::Integer,cy::Integer)
 
             npc_ = NPC(
                 id,
-
-                P(x,y),P(x,y),P(x,y),P(x,y),
-                game.m.chunkdata[target].height[y,x]*(l==1),
-                P(cy,cx),P(cy,cx),P(cy,cx),
-                l==2,
-                dir,
-
-                sid,
-                spriteid,
-                
-                npc[3],
-                npc[6],
-                npc[4],
-                npc[5],
-                0,
-                0,
-
-                0,
-                0,
-
-                npc[7],
-                event
+                MPos(x,y,cy,cx),                       # current position
+                MPos(x,y,cy,cx),                       # next position
+                MPos(x,y,cy,cx),                       # planned position
+                MPos(x,y,cy,cx),                       # home position
+                game.m.chunkdata[target].height[y,x]*(l==1),l==2,dir,   # height,fg,dir
+                sid,spriteid,                                           # sprite,spriteid
+                npc[3],npc[6],npc[4],npc[5],0,0,    # dynamic,pattern,parg1,parg2,c1,c2
+                0,0,                                # trainerid,range,
+                npc[7],event,                       # str,event
             )
 
             push!(game.m.npcs,npc_)
@@ -262,8 +249,7 @@ function loadObjects!(game::GameState,target::Integer,cx::Integer,cy::Integer)
             obj_ = Object(
                 id,
                 type,
-                P(x,y),
-                P(cy,cx),
+                MPos(x,y,cy,cx),
                 l == 2,
                 0,
                 sid
@@ -298,8 +284,7 @@ function loadItems!(game::GameState,target::Integer,cx::Integer,cy::Integer)
                 id,
                 item[1],
                 0,#flag item[5]
-                P(x,y),
-                P(cy,cx),
+                MPos(x,y,cy,cx),
                 l == 2,
                 item[4],
                 sid
@@ -328,7 +313,7 @@ function loadSigns!(game::GameState,target::Integer,cx::Integer,cy::Integer)
                 push!(game.m.signids,id)
             end
 
-            sign_ = Sign(id,P(sign[1],sign[2]),P(cy,cx),l==2,sign[3])
+            sign_ = Sign(id,MPos(sign[1],sign[2],cy,cx),l==2,sign[3])
 
             push!(game.m.signs,sign_)
             push!(game.m.chunkdata[target].signs,Ref(sign_))

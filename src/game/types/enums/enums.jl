@@ -6,8 +6,6 @@ include("items.jl")
 include("abilities.jl")
 include("weather.jl")
 
-
-import Base.==, Base.getindex, Base.setindex!
 ==(x::Integer,y::T) where T <: Enum = T(x) == y
 ==(y::T,x::Integer) where T <: Enum = T(x) == y
 

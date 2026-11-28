@@ -3,17 +3,11 @@
 mutable struct NPC
     id::UInt32
 
-    pos1::Position      # current position
-    chunk1::Position
-
-    pos2::Position      # next position
-    chunk2::Position
-
-    mpos::Position      # planned position
-    mchunk::Position
-
-    hpos::Position      # home position
-    hchunk::Position
+    
+    pos1::MapPosition   # current position
+    pos2::MapPosition   # next position
+    pos_::MapPosition   # planned position
+    posh::Pos      # home position
 
     height::Int
     fg::Bool
@@ -37,11 +31,11 @@ mutable struct NPC
 
     function NPC()
         new(
-            0,              # id
-            P(0,0),P(0,0),  # start position
-            P(0,0),P(0,0),  # end position
-            P(0,0),P(0,0),  # planned position
-            P(0,0),P(0,0),  # home position
+            0,          # id
+            MPos(),     # current position
+            MPos(),     # next position
+            MPos(),     # planned position
+            MPos(),     # home position
             0,false,0,
             Symbol(),0,false,
             0,0,0,0,0,
@@ -51,10 +45,10 @@ mutable struct NPC
 
     function NPC(
             id,
-            pos1,chunk1,
-            pos2,chunk2,
-            mpos,mchunk,
-            hpos,hchunk,
+            pos1,
+            pos2,
+            mpos_,
+            posh,
             height,fg,dir,
             sprite,spriteid,
             dynamic,pattern,parg1,parg2,c1,c2,
@@ -64,10 +58,10 @@ mutable struct NPC
         
         new(
             id,
-            pos1,chunk1,
-            pos2,chunk2,
-            mpos,mchunk,
-            hpos,hchunk,
+            pos1,
+            pos2,
+            mpos_,
+            posh,
             height,fg,dir,
             sprite,spriteid,
             dynamic,pattern,parg1,parg2,c1,c2,

@@ -99,7 +99,7 @@ function getFont()
     return Dict(zip(symbols1,f1)),Dict(zip(symbols2,f2)),Dict(zip(symbols3,f3))
 end
 
-function drawText!(game::GameState,layer::Int,str::String,style::UInt,pos::Position;
+function drawText!(game::GameState,layer::Int,str::String,style::UInt,pos::Pos;
         lineoffset::Int=0, charoffset::Int=0)
 
     game.im.font.h_ = game.im.font.heights[style]
@@ -136,7 +136,7 @@ function drawText!(game::GameState,layer::Int,str::String,style::UInt,pos::Posit
 end
 
 function drawText!(game::GameState,layer::Int,str::String,style::UInt,
-        pos::Position,color1::UInt32,color2::UInt32;
+        pos::Pos,color1::UInt32,color2::UInt32;
         lineoffset::Int=0, charoffset::Int=0)
 
     game.im.font.h_ = game.im.font.heights[style]
@@ -175,7 +175,7 @@ function drawText!(game::GameState,layer::Int,str::String,style::UInt,
 end
 
 function drawText!(game::GameState,im::Matrix{UInt32},str::String,style::UInt,
-        pos::Position,color1::UInt32,color2::UInt32;
+        pos::Pos,color1::UInt32,color2::UInt32;
         lineoffset::Int=0,charoffset::Int=0)
 
     game.im.font.h_ = game.im.font.heights[style]
@@ -214,7 +214,7 @@ function drawText!(game::GameState,im::Matrix{UInt32},str::String,style::UInt,
 end
 
 function drawText!(game::GameState,sprite::Sprite,str::String,style::UInt,
-        pos::Position,color1::UInt32,color2::UInt32;
+        pos::Pos,color1::UInt32,color2::UInt32;
         lineoffset::Int=0,charoffset::Int=0)
 
     idx1, idx2 = expandPalette!(sprite,color1,color2)
@@ -256,7 +256,7 @@ end
 
 
 function drawText!(game::GameState,sprite::Sprite,str::String,style::UInt,
-        pos::Position,color1::UInt32,color2::UInt32,frames::Vector{Int};
+        pos::Pos,color1::UInt32,color2::UInt32,frames::Vector{Int};
         lineoffset::Int=0,charoffset::Int=0)
 
     idx1, idx2 = expandPalette!(sprite,color1,color2)

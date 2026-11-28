@@ -4,8 +4,7 @@ mutable struct Object
     id::UInt32
     
     type::UInt8
-    pos::Position
-    chunk::Position
+    pos::MPos
     # height::Int
     fg::Bool
 
@@ -14,10 +13,10 @@ mutable struct Object
     sprite::Symbol
 
     function Object()
-        new(0,0,P(0,0),P(0,0),false,Symbol())
+        new(0,0,MPos(0,0,0,0),false,Symbol())
     end
 
-    function Object(id,type,pos,chunk,fg,c,sprite)
-        new(id,type,pos,chunk,fg,c,sprite)
+    function Object(id,type,pos,fg,c,sprite)
+        new(id,type,pos,fg,c,sprite)
     end
 end

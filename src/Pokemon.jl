@@ -7,6 +7,11 @@ using ModernGL, GLFW
 # using TickTock
 using StatsBase, Images, Serialization, DelimitedFiles
 
+
+import Base: size, isempty
+import Base.==
+
+
 include("types.jl")
 include("game/types/types1.jl")
 include("rendering/types/types.jl")
@@ -76,7 +81,7 @@ end
 
 function main()
     global game, inputs = init()
-    
+
     setInventoryTest!(game.p.inventory)
     
     addPokemon!(game,Pkmn(game,0x0001,0x0f))
@@ -93,11 +98,11 @@ function main()
 
     # initBattleTrainer!(game)
     # levelup!(game.battle.state.trainer1.pokemon[1],10,game)
-
-    render(game)
-
+    
     try
-        run!(game,inputs)
+        render(game)
+
+        # run!(game,inputs)
     catch e
         throw(e)
     finally

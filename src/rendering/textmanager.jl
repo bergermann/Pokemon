@@ -7,7 +7,7 @@ function setupFonts(game::GameState)
     for i in 1:4
         p = joinpath("textures","fonts","")
         if !isfile(p*"$i.font")
-            push!(game.im.text.fonts,Font(Dict(),0,P(0,0)))
+            push!(game.im.text.fonts,Font(Dict(),0,Pos(0,0)))
 
             continue
         end
@@ -24,7 +24,7 @@ function setupFonts(game::GameState)
             c += 1
         end
 
-        push!(game.im.text.fonts,Font(d,ch,P(w,h)))
+        push!(game.im.text.fonts,Font(d,ch,Pos(w,h)))
 
         glBindTexture(GL_TEXTURE_2D,game.im.text.texs[i]); checkError("setup fonts $i.1")
 

@@ -269,11 +269,11 @@ end
 
 
 const dirs = Base.ImmutableDict(
-    0 => P( 0, 0),
-    1 => P(-1, 0),
-    2 => P( 0, 1),
-    3 => P( 1, 0),
-    4 => P( 0,-1),
+    0 => MPos( 0, 0, 0, 0),
+    1 => MPos(-1, 0, 0, 0),
+    2 => MPos( 0, 1, 0, 0),
+    3 => MPos( 1, 0, 0, 0),
+    4 => MPos( 0,-1, 0, 0),
 )
 
 function invdir(dir::Int)
@@ -292,13 +292,14 @@ function getdir(input::Input)::Int
     end
 end
 
+
+
 mutable struct Controls
-    pos1::Position
-    pos2::Position
-    mpos::Position
+    pos1::MapPosition   # current position
+    pos2::MapPosition   # next position
+    pos_::MapPosition   # planned position
+
     height::Int
-    chunk::Position
-    mchunk::Position
     fg::Bool
     dir::Int            # 1,2,3,4 = N,E,S,W
 
@@ -311,8 +312,15 @@ mutable struct Controls
 
     input::InputState
 
-    function Controls(x::Int,y::Int,h::Int,cx::Int,cy::Int,fg::Bool,dir::Int)
-        new(P(x,y),P(x,y),P(x,y),h,P(cx,cy),P(cx,cy),fg,dir,
-            false,1,-1,1,Dialogue(),InputState())
+    function Controls(x::Int,y::Int,cx::Int,cy::Int,h::Int,fg::Bool,dir::Int)
+        new(
+            MPos(x,y,cx,cy),
+            MPos(x,y,cx,cy),
+            MPos(x,y,cx,cy),
+            h,fg,dir,
+            false,1,-1,1,
+            Dialogue(),
+            InputState()
+        )
     end
 end

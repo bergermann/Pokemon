@@ -149,10 +149,13 @@ function playEvent!(game::GameState)
 
         npc_ = NPC(
             id,
+            MPos(x,y,cy,cx),               # current position
+            MPos(x,y,cy,cx),               # next position
+            MPos(x,y,cy,cx),               # planned position
+            MPos(x,y,cy,cx),               # home position
+            height,fg,dir,
 
-            P(x,y),P(x,y),P(x,y),P(x,y),
             game.m.chunkdata[target].height[y,x]*(l==1),
-            P(cy,cx),P(cy,cx),P(cy,cx),
             l==2,
             dir,
 
@@ -199,10 +202,13 @@ function playEvent!(game::GameState)
 
         npc_ = NPC(
             id,
+            MPos(x,y,cy,cx),               # current position
+            MPos(x,y,cy,cx),               # next position
+            MPos(x,y,cy,cx),               # planned position
+            MPos(x,y,cy,cx),               # home position
+            height,fg,dir,
 
-            P(x,y),P(x,y),P(x,y),P(x,y),
             game.m.chunkdata[target].height[y,x]*(l==1),
-            P(cy,cx),P(cy,cx),P(cy,cx),
             l==2,
             dir,
 

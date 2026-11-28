@@ -4,7 +4,7 @@ struct Font
     chars::Dict{Char,Tuple{UInt8,UInt8,UInt8}}
 
     charheight::Int
-    imsize::Position
+    imsize::Pos
 end
 
 mutable struct Text

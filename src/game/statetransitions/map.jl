@@ -59,9 +59,9 @@ function createNPCSprites!(game::GameState)
 end
 
 function createNPCSprite!(game::GameState,npc::NPC)
-    x = 16*(16*(npc.chunk[2]-game.ctrl.chunk[2])+(npc.pos1[2]-game.ctrl.pos1[2]))+
+    x = 16*(16*(npc.chunk1[2]-game.ctrl.chunk[2])+(npc.pos1[2]-game.ctrl.pos1[2]))+
         dirs[npc.dir][1]*npc.c2
-    y = 16*(16*(npc.chunk[1]-game.ctrl.chunk[1])+(npc.pos1[1]-game.ctrl.pos1[1]))-8+
+    y = 16*(16*(npc.chunk1[1]-game.ctrl.chunk[1])+(npc.pos1[1]-game.ctrl.pos1[1]))-8+
         dirs[npc.dir][2]*npc.c2
 
     f = 1+3*(npc.dir-1-2*(npc.dir==4))+(1+sum(npc.pos1)%2)*(0<npc.c2<=8)

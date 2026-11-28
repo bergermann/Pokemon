@@ -5,8 +5,7 @@ mutable struct MapItem
     
     type::UInt16
     flag::UInt16
-    pos::Position
-    chunk::Position
+    pos::MPos
     # height::Int
     fg::Bool
 
@@ -15,10 +14,10 @@ mutable struct MapItem
     sprite::Symbol
 
     function MapItem()
-        new(0,0,0,P(0,0),P(0,0),false,false,Symbol())
+        new(0,0,0,MPos(0,0,0,0),false,false,Symbol())
     end
 
-    function MapItem(id,type,flag,pos,chunk,fg,vis,sprite)
-        new(id,type,flag,pos,chunk,fg,vis,sprite)
+    function MapItem(id,type,flag,pos,fg,vis,sprite)
+        new(id,type,flag,pos,fg,vis,sprite)
     end
 end

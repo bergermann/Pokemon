@@ -1,15 +1,62 @@
 
 using StaticArrays: MVector, MMatrix, MArray, SVector, SMatrix, SArray
 
-const P = Pos = Position = Position = MVector{2,Int}
+import Base: propertynames, getproperty, setproperty!, getindex, setindex!, println, empty!
 
-import Base.getindex
-# Base.getindex(A::AbstractMatrix,p::Position) = Base.getindex(A,p[1],p[2])
-# Base.getindex(A::AbstractMatrix,p::Position,l::Int) = Base.getindex(A,p[1],p[2],l)
-Base.getindex(A::MMatrix, p::MVector{2, Int64}) = 
-    Base.getindex(A,p[1],p[2])
+mutable struct MapPosition
+    mpos::MVector{4,Int}
 
-Base.println(p::Position) = println("P($(p[1]),$(p[2]))")
+    function MapPosition()
+        new(MVector(0,0,0,0))
+    end
+
+    function MapPosition(x1,x2,x3,x4)
+        new(MVector{4,Int}(x1,x2,x3,x4))
+    end
+end
+
+const MPos = MapPosition
+
+Base.propertynames(::MPos) = (:x,:y,:cx,:cy)
+
+function Base.getproperty(p::MPos,name::Symbol)::Int
+    if name == :cx
+        return p.mpos[3]
+    elseif name == :cy
+        return p.mpos[4]
+    end
+
+    return Base.getproperty(p.mpos,name)
+end
+
+function Base.setproperty!(p::MPos,name::Symbol,x::Int)::Nothing
+    if name == :cx
+        p.mpos[3] = x; return
+    elseif name == :cy
+        p.mpos[4] = x; return
+    end
+
+    Base.setproperty!(p.mpos,name,x)
+    
+    return
+end
+
+Base.getindex(p::MPos,inds...) = Base.getindex(p.mpos,inds...)
+Base.setindex!(p::MPos,X,inds...) = Base.setindex!(p.mpos,X,inds...)
+
+Base.println(p::MPos) = Base.println("MP($(p[1]),$(p[2]),$(p[3]),$(p[4]))")
+
+
+
+const Pos = MVector{2,Int}
+
+# Base.getindex(A::AbstractMatrix,p::Pos) = Base.getindex(A,p[1],p[2])
+# Base.getindex(A::AbstractMatrix,p::Pos,l::Int) = Base.getindex(A,p[1],p[2],l)
+Base.getindex(A::MMatrix, p::Pos) = Base.getindex(A,p[1],p[2])
+
+Base.println(p::Pos) = Base.println("P($(p[1]),$(p[2]))")
+
+
 
 const Mat2{T} = MMatrix{2,2,T}
 const Vec2{T} = MVector{2,T}
@@ -290,7 +337,6 @@ function Base.popat!(a::ArrayList,i::Int)
     return
 end
 
-import Base: empty!
 function empty!(a::ArrayList)
     a.idx = 0; return
 end

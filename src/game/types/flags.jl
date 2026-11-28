@@ -75,8 +75,6 @@ struct FlagSet{N1,N2,N3,N4,N5}
     end
 end
 
-import Base: size, isempty
-
 Base.size(::FlagSet{N1,N2,N3,N4,N5}) where {N1,N2,N3,N4,N5} = (N1,N2,N3,N4,N5)
 Base.isempty(flags::FlagSet)::Bool = flags.empty
 

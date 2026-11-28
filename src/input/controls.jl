@@ -1,5 +1,5 @@
 
-function findNPC(game::GameState,chunk::Pos,pos::Position,fg::Bool)
+function findNPC(game::GameState,chunk::Pos,pos::Pos,fg::Bool)
     for npc in game.m.chunkdata[game.m.idxs[chunk]].npcs
         if npc[].fg==fg && isequal(npc[].pos1,pos)
             return true, npc
@@ -9,7 +9,7 @@ function findNPC(game::GameState,chunk::Pos,pos::Position,fg::Bool)
     return false,Ref{NPC}()
 end
 
-function findSign(game::GameState,chunk::Pos,pos::Position,fg::Bool)
+function findSign(game::GameState,chunk::Pos,pos::Pos,fg::Bool)
     for sign in game.m.chunkdata[game.m.idxs[chunk]].signs
         if sign[].fg==fg && isequal(sign[].pos,pos)
             return sign[].str

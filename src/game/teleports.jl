@@ -1,12 +1,13 @@
 
 function findTeleport(game::GameState)
-    p = game.ctrl.mpos
-    c = game.ctrl.chunk
+    p = game.ctrl.pos_
 
     for (i,tp) in enumerate(game.m.teleports[1:game.m.teleports.idx])
+        tp_ = tp.tpos
+
         if game.ctrl.fg==tp.fg &&
-                16*(tp.cx-c.x)+tp.px <= p.x <= 16*(tp.cx-c.x)+tp.px+tp.dx &&
-                16*(tp.cy-c.y)+tp.py <= p.y <= 16*(tp.cy-c.y)+tp.py+tp.dy
+                16*tp_.cx+tp_.x <= 16*p.cx+p.x <= 16*tp_.cx+tp_.x+tp.dx &&
+                16*tp_.cy+tp_.y <= 16*p.cy+p.y <= 16*tp_.cy+tp_.y+tp.dy
 
             @info "At teleport $(ID(tp.id))."
 
@@ -35,11 +36,10 @@ function checkTeleport!(game::GameState)
     return
 end
 
-function teleport!(game::GameState,tx::Int,ty::Int,tcx::Int,tcy::Int,dir::Int)
-    game.ctrl.pos1 .= tx, ty
-    game.ctrl.pos2 .= game.ctrl.pos1
+function teleport!(game::GameState,tpos::MPos,dir::Int)
+    copyto!(game.ctrl.pos1,tpos)
+    copyto!(game.ctrl.pos2,game.ctrl.pos1)
     
-    game.ctrl.chunk .= tcx, tcy
     turn!(game,dir)
     
     setProjection!(game)
@@ -51,8 +51,6 @@ function teleport!(game::GameState,tx::Int,ty::Int,tcx::Int,tcy::Int,dir::Int)
     return
 end
 
-teleport!(game::GameState,tx::Int,ty::Int,tcx::Int,tcy::Int) =
-    teleport!(game,tx,ty,tcx,tcy,game.ctrl.dir)
+teleport!(game::GameState,tpos::MPos) = teleport!(game,tpos,game.ctrl.dir)
 
-teleport!(game::GameState,(tp,)::Tuple{Teleport}) = 
-    teleport!(game,tp.tx,tp.ty,tp.tcx,tp.tcy)
+teleport!(game::GameState,(tp,)::Tuple{Teleport}) = teleport!(game,tp.pos)

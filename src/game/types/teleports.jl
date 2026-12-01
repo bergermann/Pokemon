@@ -2,16 +2,16 @@
 struct Teleport
     id::UInt32
 
-    px::Int; py::Int
+    tpos::MPos              # position to teleport to
+
+    pos::MPos               # teleport area
     dx::Int; dy::Int
-    cx::Int; cy::Int
-    tx::Int; ty::Int
-    tcx::Int; tcy::Int
+
     fg::Bool
 
     transition::UInt8
 
-    function Teleport(); new(0,0,0,0,0,0,0,0,0,0,0,false,0); end
-    function Teleport(id,px,py,dx,dy,cx,cy,tx,ty,tcx,tcy,fg,transition); 
-        new(id,px,py,dx,dy,cx,cy,tx,ty,tcx,tcy,fg,transition); end
+    function Teleport(); new(0,MPos(),MPos(),0,0,false,0); end
+    function Teleport(id,tpos,pos,dx,dy,fg,transition); 
+        new(id,tpos,pos,dx,dy,fg,transition); end
 end

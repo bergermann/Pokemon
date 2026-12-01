@@ -10,6 +10,12 @@ mutable struct MapPosition
         new(MVector(0,0,0,0))
     end
 
+    function MapPosition(x::AbstractVector{<:Integer})
+        @assert length(x) == 4 "Map position vector needs 4 entries."
+
+        new(MVector(x...))
+    end
+
     function MapPosition(x1,x2,x3,x4)
         new(MVector{4,Int16}(x1,x2,x3,x4))
     end

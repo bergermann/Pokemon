@@ -8,9 +8,6 @@ using ModernGL, GLFW
 using StatsBase, Images, Serialization, DelimitedFiles
 
 
-import Base: size, isempty
-import Base.==
-
 
 include("types.jl")
 include("game/types/types1.jl")
@@ -102,7 +99,7 @@ function main()
     try
         render(game)
 
-        # run!(game,inputs)
+        run!(game,inputs)
     catch e
         throw(e)
     finally

@@ -7,7 +7,7 @@ mutable struct NPC
     pos1::MapPosition   # current position
     pos2::MapPosition   # next position
     pos_::MapPosition   # planned position
-    posh::Pos      # home position
+    posh::MapPosition   # home position
 
     height::Int
     fg::Bool

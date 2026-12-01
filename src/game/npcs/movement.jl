@@ -82,9 +82,9 @@ function manageDynamicNPC!(game::GameState,npc::NPC)
             m = moveRectangleNPC!(npc,true)
         end
 
-        @. npc.mpos = npc.pos1+dirs[npc.dir]
-        @. npc.mchunk = modc(npc.mpos)+(game.im.c.r1+1)+npc.chunk-game.ctrl.chunk
-        @. npc.mpos = (npc.mpos+15)%16+1
+        @. npc.pos_ = npc.pos1+dirs[npc.dir]
+        # @. npc.mchunk = modc(npc.mpos)+(game.im.c.r1+1)+npc.chunk-game.ctrl.chunk
+        # @. npc.mpos = (npc.mpos+15)%16+1
 
         w = isequal(game.ctrl.mchunk,npc.mchunk) &&
             (isequal(game.ctrl.pos1,npc.mpos) || isequal(game.ctrl.pos2,npc.mpos))
@@ -150,8 +150,8 @@ function moveRandomNPC!(npc::NPC)
 
     if rand(Bool); npc.c1 = 0; return false; end
 
-    dh = abs((npc.pos1[1]-npc.hpos[1])+16*(npc.chunk[1]-npc.hchunk[1])+dirs[npc.dir][1])
-    dw = abs((npc.pos1[2]-npc.hpos[2])+16*(npc.chunk[2]-npc.hchunk[2])+dirs[npc.dir][2])
+    dh = abs((npc.pos1[1]-npc.posh[1])+16*(npc.pos1[3]-npc.posh[3])+dirs[npc.dir][1])
+    dw = abs((npc.pos1[2]-npc.posh[2])+16*(npc.pos1[4]-npc.posh[4])+dirs[npc.dir][2])
 
     if dh <= npc.parg2 && dw <= npc.parg2
         npc.c1 = 16; return true
@@ -163,9 +163,9 @@ end
 
 function moveLinearNPC!(npc::NPC)
     if npc.dir == 1 || npc.dir == 3
-        dr = (npc.pos1[1]-npc.hpos[1])+16*(npc.chunk[1]-npc.hchunk[1])   
+        dr = (npc.pos1[1]-npc.posh[1])+16*(npc.pos1[3]-npc.posh[3])   
     else
-        dr = (npc.pos1[2]-npc.hpos[2])+16*(npc.chunk[2]-npc.hchunk[2])
+        dr = (npc.pos1[2]-npc.posh[2])+16*(npc.pos1[4]-npc.posh[4])
     end
 
     if dr >= npc.parg1 && (npc.dir == 1 || npc.dir == 2)
@@ -178,8 +178,8 @@ function moveLinearNPC!(npc::NPC)
 end
 
 function moveAngleNPC!(npc::NPC)
-    dh = abs((npc.pos1[1]-npc.hpos[1])+16*(npc.chunk[1]-npc.hchunk[1]))
-    dw = abs((npc.pos1[2]-npc.hpos[2])+16*(npc.chunk[2]-npc.hchunk[2]))
+    dh = abs((npc.pos1[1]-npc.posh[1])+16*(npc.pos1[3]-npc.posh[3]))
+    dw = abs((npc.pos1[2]-npc.posh[2])+16*(npc.pos1[4]-npc.posh[4]))
 
     if dh == 0 && dw == 0 && npc.c1 == 3
         npc.dir = (npc.dir)%4+1     # turn right
@@ -196,8 +196,8 @@ function moveAngleNPC!(npc::NPC)
 end
 
 function moveRectangleNPC!(npc::NPC,ccw::Bool)
-    dh = abs((npc.pos1[1]-npc.hpos[1])+16*(npc.chunk[1]-npc.hchunk[1]))
-    dw = abs((npc.pos1[2]-npc.hpos[2])+16*(npc.chunk[2]-npc.hchunk[2]))
+    dh = abs((npc.pos1[1]-npc.posh[1])+16*(npc.pos1[3]-npc.posh[3]))
+    dw = abs((npc.pos1[2]-npc.posh[2])+16*(npc.pos1[4]-npc.posh[4]))
 
     if (dh == 0 && dw == 0 && npc.c1 == 3) ||
             (((dh==npc.parg1 && dw==0) || (dh==0 && dw==npc.parg2)) && iseven(npc.c1)) ||

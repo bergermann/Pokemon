@@ -59,10 +59,10 @@ function createNPCSprites!(game::GameState)
 end
 
 function createNPCSprite!(game::GameState,npc::NPC)
-    x = 16*(16*(npc.chunk1[2]-game.ctrl.chunk[2])+(npc.pos1[2]-game.ctrl.pos1[2]))+
-        dirs[npc.dir][1]*npc.c2
-    y = 16*(16*(npc.chunk1[1]-game.ctrl.chunk[1])+(npc.pos1[1]-game.ctrl.pos1[1]))-8+
-        dirs[npc.dir][2]*npc.c2
+    x = 16*(16*(npc.pos1.cy-game.ctrl.pos1.cy)+(npc.pos1.y-game.ctrl.pos1.y))+
+        dirs[npc.dir].x*npc.c2
+    y = 16*(16*(npc.pos1.cx-game.ctrl.pos1.cx)+(npc.pos1.x-game.ctrl.pos1.x))+
+        dirs[npc.dir].y*npc.c2-8
 
     f = 1+3*(npc.dir-1-2*(npc.dir==4))+(1+sum(npc.pos1)%2)*(0<npc.c2<=8)
     
@@ -82,8 +82,8 @@ end
 
 function createObjectSprite!(game::GameState,object::Object)
     createSprite!(game,object.sprite,:objects,1,9+4*(object.type-1),
-        16*(16*(object.chunk[2]-game.ctrl.chunk[2])+(object.pos[2]-game.ctrl.pos1[2])),
-        16*(16*(object.chunk[1]-game.ctrl.chunk[1])+(object.pos[1]-game.ctrl.pos1[1])),
+        16*(16*(object.pos[4]-game.ctrl.pos1[4])+(object.pos[2]-game.ctrl.pos1[2])),
+        16*(16*(object.pos[3]-game.ctrl.pos1[3])+(object.pos[1]-game.ctrl.pos1[1])),
         10,3; active=true)
 
     return
@@ -99,8 +99,8 @@ end
 
 function createItemSprite!(game::GameState,item::MapItem)
     createSprite!(game,item.sprite,:objects,1,1,
-        16*(16*(item.chunk[2]-game.ctrl.chunk[2])+(item.pos[2]-game.ctrl.pos1[2])),
-        16*(16*(item.chunk[1]-game.ctrl.chunk[1])+(item.pos[1]-game.ctrl.pos1[1])),
+        16*(16*(item.pos[4]-game.ctrl.pos[4])+(item.pos[2]-game.ctrl.pos1[2])),
+        16*(16*(item.pos[3]-game.ctrl.pos[3])+(item.pos[1]-game.ctrl.pos1[1])),
         10,3; active=true)
 
     return

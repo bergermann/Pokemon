@@ -1,48 +1,45 @@
 
-const walkable::Vector{UInt16}  = UInt8[0,5,6,7,20,22,23]
-const bikeable::Vector{UInt16}  = UInt8[0,5,6,  20,22,23]
-const swimmable::Vector{UInt16} = UInt8[  2,3,  20,22,23]
 
+function getChunk(game::GameState,pos::MPos)
+    cx = pos.cx-game.ctrl.pos1.cx+game.im.c.r1+1
+    cy = pos.cy-game.ctrl.pos1.cy+game.im.c.r1+1
 
-
-function getCollision(game::GameState,mpos::Pos,mchunk::Pos,l::Int)::UInt8
-    return game.m.chunkdata[game.m.idxs[mchunk]].collision[mpos[1],mpos[2],l]
+    return game.m.chunkdata[game.m.idxs[cx,cy]]
 end
 
-function checkWalkable(game::GameState,mpos::Pos,mchunk::Pos,l::Int,col::UInt8)::Bool
-    if !(1 <= mchunk[1] <= game.im.c.r2) || !(1 <= mchunk[2] <= game.im.c.r2)
+function getCollision(game::GameState,pos::MPos,fg::Bool)::UInt8
+    chunk = getChunk(game,pos)
+
+    return chunk.collision[pos.x,pos.y,1+fg]
+end
+
+function checkWalkable(game::GameState,pos::MPos,fg::Bool,col::UInt8)::Bool
+    if !(1 <= pos.cx <= game.im.c.r2) || !(1 <= mchunk[2] <= game.im.c.r2)
         return false
     end
 
-    for npc in game.m.chunkdata[game.m.idxs[mchunk]].npcs
-        if isequal(npc[].fg,game.ctrl.fg) && 
-                (isequal(npc[].pos1,mpos) || isequal(npc[].pos2,mpos))
-            return false
-        end
+    chunk = getChunk(game,pos)
+
+    for npc in chunk.npcs
+        return !(fg == npc[].fg && (pos == npc[].pos1 || pos == npc[].pos2))
     end
 
-    for object in game.m.chunkdata[game.m.idxs[mchunk]].objects
-        if isequal(object[].fg,game.ctrl.fg) && isequal(object[].pos,mpos)
-            return false
-        end
+    for object in chunk.objects
+        return !(fg == object[].fg && pos == object[].pos)
     end
 
-    for item in game.m.chunkdata[game.m.idxs[mchunk]].items
-        if isequal(item[].fg,game.ctrl.fg) && isequal(item[].pos,mpos)
-            return false
-        end
+    for item in chunk.items
+        return !(fg == item[].fg && pos == item[].pos)
     end
 
-    return col in walkable
+    return col in game.ctrl.walkable
 end
 
-checkWalkable(game::GameState,mpos::Pos,mchunk::Pos,l::Int) = 
-    checkWalkable(game,mpos,mchunk,l,getCollision(game,mpos,mchunk,l))
+checkWalkable(game::GameState,pos::MPos,fg::Bool) = 
+    checkWalkable(game,l,getCollision(game,pos,fg))
 
 function checkEncounter!(game::GameState)
-    if !(getCollision(game,game.ctrl.mpos,game.ctrl.mchunk,game.ctrl.fg+1)==0x06) ||
-            rand(UInt8) < 0x80
-
+    if !(getCollision(game,game.ctl.pos_,game.ctrl.fg)==0x06) || rand(UInt8) < 0x80
         return
     end
 
@@ -112,13 +109,12 @@ end
 
 function inputMove!(game::GameState,inputs::Inputs)
     dir = getDirection(inputs)
-    @. game.ctrl.mpos = game.ctrl.pos1+dirs[dir]
-    @. game.ctrl.mchunk = modc(game.ctrl.mpos)+(game.im.c.r1+1)
-    @. game.ctrl.mpos = (game.ctrl.mpos+15)%16+1
+    copyto!(game.ctrl.pos_,game.ctrl.pos1)
+    add!(game.ctrl.pos_,game.ctrl.pos1+dirs[dir]); modc!(game.ctrl.pos_)
 
-    col = getCollision(game,game.ctrl.mpos,game.ctrl.mchunk,1+game.ctrl.fg)
+    col = getCollision(game,game.ctrl.pos_,game.ctrl.fg)
 
-    if !checkWalkable(game,game.ctrl.mpos,game.ctrl.mchunk,1+game.ctrl.fg,col)
+    if !checkWalkable(game,game.ctrl.pos_,game.ctrl.fg,col)
         setSpriteIdx!(game,:mc,1)
 
         if game.ctrl.dir != dir

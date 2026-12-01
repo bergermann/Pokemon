@@ -1,4 +1,7 @@
 
+const walkable::Vector{UInt16}  = UInt8[0,5,6,7,20,22,23]
+const bikeable::Vector{UInt16}  = UInt8[0,5,6,  20,22,23]
+const swimmable::Vector{UInt16} = UInt8[  2,3,  20,22,23]
 
 mutable struct Input
     press::Bool
@@ -303,6 +306,8 @@ mutable struct Controls
     fg::Bool
     dir::Int            # 1,2,3,4 = N,E,S,W
 
+    walkable::Vector{UInt8} # currently walkable tiles
+
     movea::Bool
     movec::Int
     movet::Int
@@ -318,6 +323,7 @@ mutable struct Controls
             MPos(x,y,cx,cy),
             MPos(x,y,cx,cy),
             h,fg,dir,
+            walkable,
             false,1,-1,1,
             Dialogue(),
             InputState()

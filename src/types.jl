@@ -1,17 +1,17 @@
 
 using StaticArrays: MVector, MMatrix, MArray, SVector, SMatrix, SArray
 
-import Base: propertynames, getproperty, setproperty!, getindex, setindex!, println, empty!
+
 
 mutable struct MapPosition
-    mpos::MVector{4,Int}
+    mpos::MVector{4,Int16}
 
     function MapPosition()
         new(MVector(0,0,0,0))
     end
 
     function MapPosition(x1,x2,x3,x4)
-        new(MVector{4,Int}(x1,x2,x3,x4))
+        new(MVector{4,Int16}(x1,x2,x3,x4))
     end
 end
 
@@ -21,12 +21,12 @@ Base.propertynames(::MPos) = (:x,:y,:cx,:cy)
 
 function Base.getproperty(p::MPos,name::Symbol)::Int
     if name == :cx
-        return p.mpos[3]
+        return getfield(p,1)[3]
     elseif name == :cy
-        return p.mpos[4]
+        return getfield(p,1)[4]
     end
 
-    return Base.getproperty(p.mpos,name)
+    return Base.getproperty(getfield(p,1),name)
 end
 
 function Base.setproperty!(p::MPos,name::Symbol,x::Int)::Nothing
@@ -36,15 +36,46 @@ function Base.setproperty!(p::MPos,name::Symbol,x::Int)::Nothing
         p.mpos[4] = x; return
     end
 
-    Base.setproperty!(p.mpos,name,x)
-    
-    return
+    Base.setproperty!(getfield(p,1),name,x); return
 end
 
-Base.getindex(p::MPos,inds...) = Base.getindex(p.mpos,inds...)
-Base.setindex!(p::MPos,X,inds...) = Base.setindex!(p.mpos,X,inds...)
+# Base.ndims(::Type{MPos}) = 1
+# Base.size(::MPos) = (4,)
+# Base.length(::MPos) = 4
+# Base.iterate(p::MPos) = Base.iterate(getfield(p,1))
+# Base.iterate(p::MPos,i::Integer) = Base.iterate(getfield(p,1),i)
+Base.copyto!(dest::MPos,src) = Base.copyto!(getfield(dest,1),src)
+
+Base.getindex(p::MPos,inds...) = Base.getindex(getfield(p,1),inds...)
+Base.setindex!(p::MPos,X,inds...) = Base.setindex!(getfield(p,1),X,inds...)
+
+Base.dotview(p::MPos,inds) = Base.dotview(getfield(p,1),inds)
+Base.broadcast!(f,p::MPos,x...) = Base.broadcast!(f,getfield(p,1),x...)
+
+Base.:(==)(p1::MPos,p2::MPos) = ==(getfield(p1,1),getfield(p2,1))
+Base.isequal(p1::MPos,p2::MPos) = Base.isequal(getfield(p1,1),getfield(p2,1))
+
+Base.sum(p::MPos) = Base.sum(getfield(p,1))
 
 Base.println(p::MPos) = Base.println("MP($(p[1]),$(p[2]),$(p[3]),$(p[4]))")
+
+add!(p1::MPos,p2::MPos) = getfield(p1,1) .+= getfield(p2,1)
+add!(p1::MPos,p2::MPos,n::Int) = getfield(p1,1) .+= n.*getfield(p2,1)
+
+sub!(p1::MPos,p2::MPos) = getfield(p1,1) .-= getfield(p2,1)
+sub!(p1::MPos,p2::MPos,n::Int) = getfield(p1,1) .-= n.*getfield(p2,1)
+
+function modc!(p::MPos)
+    p_ = getfield(p,1)
+    p_[3] += div(p_[1]-1+4096,16)-256
+    p_[4] += div(p_[2]-1+4096,16)-256
+
+    p_[1] = (p_[1]-1+4096)%16+1
+    p_[2] = (p_[2]-1+4096)%16+1
+
+    return p
+end
+
 
 
 
@@ -337,7 +368,7 @@ function Base.popat!(a::ArrayList,i::Int)
     return
 end
 
-function empty!(a::ArrayList)
+function Base.empty!(a::ArrayList)
     a.idx = 0; return
 end
 

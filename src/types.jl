@@ -51,6 +51,7 @@ end
 # Base.iterate(p::MPos) = Base.iterate(getfield(p,1))
 # Base.iterate(p::MPos,i::Integer) = Base.iterate(getfield(p,1),i)
 Base.copyto!(dest::MPos,src) = Base.copyto!(getfield(dest,1),src)
+Base.copyto!(dest::MPos,src::MPos) = Base.copyto!(getfield(dest,1),getfield(src,1))
 
 Base.getindex(p::MPos,inds...) = Base.getindex(getfield(p,1),inds...)
 Base.setindex!(p::MPos,X,inds...) = Base.setindex!(getfield(p,1),X,inds...)

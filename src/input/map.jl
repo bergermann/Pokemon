@@ -14,7 +14,7 @@ function getCollision(game::GameState,pos::MPos,fg::Bool)::UInt8
 end
 
 function checkWalkable(game::GameState,pos::MPos,fg::Bool,col::UInt8)::Bool
-    if !(1 <= pos.cx <= game.im.c.r2) || !(1 <= mchunk[2] <= game.im.c.r2)
+    if !(1 <= pos.cx <= game.im.c.r2) || !(1 <= pos.cy <= game.im.c.r2)
         return false
     end
 
@@ -39,7 +39,7 @@ checkWalkable(game::GameState,pos::MPos,fg::Bool) =
     checkWalkable(game,l,getCollision(game,pos,fg))
 
 function checkEncounter!(game::GameState)
-    if !(getCollision(game,game.ctl.pos_,game.ctrl.fg)==0x06) || rand(UInt8) < 0x80
+    if !(getCollision(game,game.ctrl.pos_,game.ctrl.fg)==0x06) || rand(UInt8) < 0x80
         return
     end
 
@@ -110,9 +110,11 @@ end
 function inputMove!(game::GameState,inputs::Inputs)
     dir = getDirection(inputs)
     copyto!(game.ctrl.pos_,game.ctrl.pos1)
-    add!(game.ctrl.pos_,game.ctrl.pos1+dirs[dir]); modc!(game.ctrl.pos_)
+    add!(game.ctrl.pos_,dirs[dir]); modc!(game.ctrl.pos_)
 
     col = getCollision(game,game.ctrl.pos_,game.ctrl.fg)
+
+    println(col)
 
     if !checkWalkable(game,game.ctrl.pos_,game.ctrl.fg,col)
         setSpriteIdx!(game,:mc,1)

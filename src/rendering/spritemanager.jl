@@ -189,14 +189,14 @@ function moveSpriteL!(game::GameState,id::Symbol,l::Int)
     s = game.im.s.sprites[id]; game.im.s.sheets[s.sheet].pos[4,s.slot] = l; return
 end
 
-function moveSprites!(game::GameState,sheet::Symbol,d::Pos)
-    @views game.im.s.sheets[sheet].pos[1:2,:] .+= d
+function moveSprites!(game::GameState,sheet::Symbol,d::MPos)
+    @views game.im.s.sheets[sheet].pos[1:2,:] .+= d[1:2]
 
     return
 end
 
-function moveSprites!(game::GameState,sheet::Symbol,d::Pos,n::Int)
-    dx = n*d[1]; dy = n*d[2]
+function moveSprites!(game::GameState,sheet::Symbol,d::MPos,n::Int)
+    dx = n*d.x; dy = n*d.y
 
     @inbounds @simd for i in axes(game.im.s.sheets[sheet].pos,2)
         game.im.s.sheets[sheet].pos[1,i] += dx
@@ -218,9 +218,9 @@ function moveSpritesH!(game::GameState,sheet::Symbol,h::Int)
     return
 end
 
-function moveSpritesAll!(game::GameState,d::Pos)
+function moveSpritesAll!(game::GameState,d::MPos)
     for (name,sheet) in game.im.s.sheets
-        @views sheet.pos[1:2,:] .+= d
+        @views sheet.pos[1:2,:] .+= d[1:2]
     end
 
     return

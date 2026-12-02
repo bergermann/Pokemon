@@ -40,10 +40,11 @@ function moveWalk!(game::GameState)
     moveScreen!(game,dir,1)
 
     if game.ctrl.movec%16 == 1
-        setSpriteFrame!(game,:mc,1+3*(dir-1-2*(dir == 4))+1+sum(game.ctrl.pos1)%2)
-        @. game.ctrl.pos2 = game.ctrl.pos1+dirs[dir]
+        setSpriteFrame!(game,:mc,1+3*(dir-1-2*(dir == 4))+1+sum(game.ctrl.pos1[1:2])%2)
+        # copyto!(game.ctrl.pos2,game.ctrl.pos1);
+        add!(game.ctrl.pos2,dirs[dir])
     elseif game.ctrl.movec%16 == 9
-        game.ctrl.pos1 += dirs[dir]
+        add!(game.ctrl.pos1,dirs[dir])
         setSpriteFrame!(game,:mc,1+3*(dir-1-2*(dir == 4)))
     elseif game.ctrl.movec >> 4 == game.ctrl.movel
         game.ctrl.input.move = true

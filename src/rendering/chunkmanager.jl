@@ -80,9 +80,6 @@ function loadChunk!(game::GameState,target::Integer,cx::Integer,cy::Integer)
     return
 end
 
-loadChunk!(game::GameState,target::Int,chunk::Pos) =
-    loadChunk!(game,target,chunk[1],chunk[2])
-
 function loadChunksAll!(game::GameState; reset::Bool=true)
     rd = Int(game.im.c.r1)
 
@@ -98,7 +95,7 @@ function loadChunksAll!(game::GameState; reset::Bool=true)
     unloadChunksAll!(game)
 
     for i in -rd:rd, j in -rd:rd
-        loadChunk!(game,game.m.idxs[j+rd+1,i+rd+1],i+c.cy,j+c.cx)
+        loadChunk!(game,game.m.idxs[j+rd+1,i+rd+1],c.cx+i,c.cy+j)
     end
 
     updateChunkIdxs(game)
@@ -201,20 +198,21 @@ function loadNPCs!(game::GameState,target::Integer,cx::Integer,cy::Integer)
             end
 
             sid = Symbol(:npc,id)
-            x = npc[1]; y = npc[2]
+            x = npc[2]; y = npc[1]
             spriteid = npc[8]; dir = npc[9]; event = npc[10]
 
             npc_ = NPC(
                 id,
-                MPos(x,y,cy,cx),                       # current position
-                MPos(x,y,cy,cx),                       # next position
-                MPos(x,y,cy,cx),                       # planned position
-                MPos(x,y,cy,cx),                       # home position
-                game.m.chunkdata[target].height[y,x]*(l==1),l==2,dir,   # height,fg,dir
-                sid,spriteid,                                           # sprite,spriteid
-                npc[3],npc[6],npc[4],npc[5],0,0,    # dynamic,pattern,parg1,parg2,c1,c2
-                0,0,                                # trainerid,range,
-                npc[7],event,                       # str,event
+                MPos(x,y,cy,cx),                        # current position
+                MPos(x,y,cy,cx),                        # next position
+                MPos(x,y,cy,cx),                        # planned position
+                MPos(x,y,cy,cx),                        # home position
+                game.m.chunkdata[target].height[x,y]*(l==1),    # height
+                l==2,Dir(dir),                          # fg,dir
+                sid,spriteid,                           # sprite,spriteid
+                npc[3],npc[6],npc[4],npc[5],0,0,        # dynamic,pattern,parg1,parg2,c1,c2
+                0,0,                                    # trainerid,range
+                npc[7],event,                           # str,event
             )
 
             push!(game.m.npcs,npc_)
@@ -362,7 +360,10 @@ function loadEvents!(game::GameState,cx::Integer,cy::Integer)
             end
 
             push!(game.m.events,
-                Event(id,event[1:4]...,cy,cx,l==2,event[5:6]...,events[event[7]]...))
+                Event(id,
+                    MPos(event[1],event[2],cy,cx),
+                    event[3],event[4],
+                    l==2,event[5:6]...,events[event[7]]...))
 
             i += 1
         end
@@ -386,9 +387,9 @@ function loadAreas!(game::GameState,cx::Integer,cy::Integer)
 
             push!(game.m.areas,Area(
                 id,
-                area[1][1],area[1][2],
+                MPos(area[1][1],area[1][2],cy,cx),
                 area[1][3],area[1][4],
-                cy,cx,l==2,area[2]))
+                l==2,area[2]))
 
             i += 1
         end
@@ -399,14 +400,11 @@ end
 
 
 
-
-function unloadNPCs!(game::GameState,target::Integer)
-    if isempty(game.m.chunkdata[target].npcs); return; end
-
-    c = game.m.chunkdata[target].npcs[1][].chunk
-    
+function unloadNPCs!(game::GameState)
     for (i,npc) in Iterators.reverse(enumerate(game.m.npcs[1:game.m.npcs.idx]))
-        if isequal(npc.chunk,c)
+        if abs(npc.pos1.cx-game.ctrl.pos1.cx) > game.m.r1 ||
+                abs(npc.pos1.cy-game.ctrl.pos1.cy) > game.m.r1
+
             killSprite!(game,npc.sprite)
             popat!(game.m.npcids,i)
             popat!(game.m.npcs,i)
@@ -414,16 +412,10 @@ function unloadNPCs!(game::GameState,target::Integer)
         end
     end
 
-    empty!(game.m.chunkdata[target].npcs)
-
     return
 end
 
-function unloadObjects!(game::GameState,target::Integer)
-    if isempty(game.m.chunkdata[target].objects); return; end
-
-    c = game.m.chunkdata[target].objects[1][].chunk
-    
+function unloadObjects!(game::GameState)
     for (i,object) in Iterators.reverse(enumerate(game.m.objects[1:game.m.objects.idx]))
         if isequal(object.chunk,c)
             killSprite!(game,object.sprite)
@@ -432,16 +424,10 @@ function unloadObjects!(game::GameState,target::Integer)
         end
     end
 
-    empty!(game.m.chunkdata[target].objects)
-
     return
 end
 
-function unloadItems!(game::GameState,target::Integer)
-    if isempty(game.m.chunkdata[target].items); return; end
-
-    c = game.m.chunkdata[target].items[1][].chunk
-    
+function unloadItems!(game::GameState)
     for (i,item) in Iterators.reverse(enumerate(game.m.items[1:game.m.items.idx]))
         if isequal(item.chunk,c)
             if item.vis; killSprite!(game,item.sprite); end
@@ -450,16 +436,10 @@ function unloadItems!(game::GameState,target::Integer)
         end
     end
 
-    empty!(game.m.chunkdata[target].items)
-
     return
 end
 
 function unloadSigns!(game::GameState,target::Integer)
-    if isempty(game.m.chunkdata[target].signs); return; end
-
-    c = game.m.chunkdata[target].signs[1][].chunk
-
     for (i,sign) in Iterators.reverse(enumerate(game.m.signs[1:game.m.signs.idx]))
         if isequal(sign.chunk,c)
             popat!(game.m.signids,i)
@@ -474,8 +454,8 @@ end
 
 function unloadTeleports!(game::GameState)
     for (i,tp) in Iterators.reverse(enumerate(game.m.teleports[1:game.m.teleports.idx]))
-        if abs(tp.cx-game.ctrl.mchunk.x) > game.im.c.r1 ||
-                abs(tp.cy-game.ctrl.mchunk.y) > game.im.c.r1
+        if abs(tp.pos.cx-game.ctrl.pos1.cx) > game.im.c.r1 ||
+                abs(tp.pos.cy-game.ctrl.pos1.cy) > game.im.c.r1
 
             popat!(game.m.teleports,i)
             popat!(game.m.teleportids,i)
@@ -487,8 +467,8 @@ end
 
 function unloadEvents!(game::GameState)
     for (i,ev) in Iterators.reverse(enumerate(game.m.events[1:game.m.events.idx]))
-        if abs(ev.cx-game.ctrl.mchunk.x) > game.im.c.r1 ||
-                abs(ev.cy-game.ctrl.mchunk.y) > game.im.c.r1
+        if abs(ev.pos.cx-game.ctrl.mchunk.x) > game.im.c.r1 ||
+                abs(ev.pos.cy-game.ctrl.mchunk.y) > game.im.c.r1
 
             popat!(game.m.events,i)
             popat!(game.m.eventids,i)
@@ -500,8 +480,8 @@ end
 
 function unloadAreas!(game::GameState)
     for (i,ar) in Iterators.reverse(enumerate(game.m.areas[1:game.m.areas.idx]))
-        if abs(ar.cx-game.ctrl.mchunk.x) > game.im.c.r1 ||
-                abs(ar.cy-game.ctrl.mchunk.y) > game.im.c.r1
+        if abs(ar.pos.cx-game.ctrl.pos1.cx) > game.im.c.r1 ||
+                abs(ar.pos.cy-game.ctrl.pos1.cy) > game.im.c.r1
 
             popat!(game.m.areas,i)
             popat!(game.m.areaids,i)

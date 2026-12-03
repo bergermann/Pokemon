@@ -2,13 +2,12 @@
 struct Area
     id::UInt32
 
-    px::Int; py::Int
+    pos::MPos               # area... area
     dx::Int; dy::Int
-    cx::Int; cy::Int
     fg::Bool
 
     data::Matrix{UInt16}
 
-    function Area(); new(0,0,0,0,0,0,0,false,zeros(Int,0,4)); end
-    function Area(id,px,py,dx,dy,cx,cy,fg,data); new(id,px,py,dx,dy,cx,cy,fg,data); end
+    function Area(); new(0,MPos(),0,0,false,zeros(Int,0,4)); end
+    function Area(id,pos,dx,dy,fg,data); new(id,pos,dx,dy,fg,data); end
 end

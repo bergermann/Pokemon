@@ -28,10 +28,10 @@ include("game/game.jl")
 
 # const PATH = pkgdir(Pokemon)
 
-function init()
+function init(pos::MPos,dir::Direction,renderdistance::Int,windowscale::Int)
     inputs, keymap = setupInputs(km); global keymap
 
-    @time game = setupGame(4); @time Base.GC.gc()
+    @time game = setupGame(pos,dir,renderdistance,windowscale); @time Base.GC.gc()
 
     GC.enable(false)
     GC.@preserve game sceneTransition!
@@ -76,8 +76,10 @@ function run!(game::GameState,inputs::Inputs)
     return
 end
 
-function main()
-    global game, inputs = init()
+function main(; pos::MPos=MPos(5,5,1,1),dir::Direction=DIR_DOWN,
+        renderdistance::Int=2,windowscale::Int=4)
+    
+    global game, inputs = init(pos,dir,renderdistance,windowscale)
 
     setInventoryTest!(game.p.inventory)
     

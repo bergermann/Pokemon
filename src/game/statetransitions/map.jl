@@ -40,7 +40,8 @@ function stateOpenMap!(game::GameState)
 
     createSprite!(game,:cursor,:cursors,1,3,59,-56+game.ctrl.input.menu.select*16,0,6;
         active=false)
-    createSprite!(game,:mc,:mc1,1,1+3*(game.ctrl.dir-1-2*(game.ctrl.dir==4)),0,-8,10,3;
+    createSprite!(game,:mc,:mc1,
+        1,1+3*(Int(game.ctrl.dir)-1-2*(game.ctrl.dir==DIR_LEFT)),0,-8,10,3;
         wreverse=game.ctrl.dir==4,active=true)
 
     createMapSprites!(game)
@@ -59,12 +60,12 @@ function createNPCSprites!(game::GameState)
 end
 
 function createNPCSprite!(game::GameState,npc::NPC)
-    x = 16*(16*(npc.pos1.cy-game.ctrl.pos1.cy)+(npc.pos1.y-game.ctrl.pos1.y))+
+    x = 16*(16*(npc.pos1.cx-game.ctrl.pos1.cx)+(npc.pos1.x-game.ctrl.pos1.x))+
         dirs[npc.dir].x*npc.c2
-    y = 16*(16*(npc.pos1.cx-game.ctrl.pos1.cx)+(npc.pos1.x-game.ctrl.pos1.x))+
+    y = 16*(16*(npc.pos1.cy-game.ctrl.pos1.cy)+(npc.pos1.y-game.ctrl.pos1.y))+
         dirs[npc.dir].y*npc.c2-8
 
-    f = 1+3*(npc.dir-1-2*(npc.dir==4))+(1+sum(npc.pos1)%2)*(0<npc.c2<=8)
+    f = 1+3*(Int(npc.dir)-1-2*(npc.dir==DIR_LEFT))+(1+sum(npc.pos1)%2)*(0<npc.c2<=8)
     
     createSprite!(game,npc.sprite,:npcs_all,npc.spriteid,f,x,y,10,3;
         wreverse=npc.dir==4,active=true)

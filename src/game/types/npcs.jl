@@ -11,7 +11,7 @@ mutable struct NPC
 
     height::Int
     fg::Bool
-    dir::Int
+    dir::Direction
 
     sprite::Symbol
     spriteid::Int
@@ -36,7 +36,7 @@ mutable struct NPC
             MPos(),     # next position
             MPos(),     # planned position
             MPos(),     # home position
-            0,false,0,
+            0,false,DIR_NULL,
             Symbol(),0,false,
             0,0,0,0,0,
             0,0,

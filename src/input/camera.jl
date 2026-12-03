@@ -11,61 +11,63 @@ function setProjection!(game::GameState)
     return
 end
 
-function moveScreen!(game::GameState,dir::Int,n::Int)
-    if dir == 1
+function moveScreen!(game::GameState,dir::Direction,n::Int)
+    if dir == DIR_UP
         game.im.c.projection1[2,4] += Float32(n/16)
-        moveSprites!(game,:npcs_all,dirs[2],n)
-        moveSprites!(game,:objects,dirs[2],n)
-    elseif dir == 2
-        game.im.c.projection1[1,4] -= Float32(n/16)
-        moveSprites!(game,:npcs_all,dirs[1],n)
-        moveSprites!(game,:objects,dirs[1],n)
-    elseif dir == 3
+        moveSprites!(game,:npcs_all,dirs[DIR_DOWN],n)
+        moveSprites!(game,:objects,dirs[DIR_DOWN],n)
+    elseif dir == DIR_DOWN
         game.im.c.projection1[2,4] -= Float32(n/16)
-        moveSprites!(game,:npcs_all,dirs[4],n)
-        moveSprites!(game,:objects,dirs[4],n)
-    else
+        moveSprites!(game,:npcs_all,dirs[DIR_UP],n)
+        moveSprites!(game,:objects,dirs[DIR_UP],n)
+    elseif dir == DIR_LEFT
         game.im.c.projection1[1,4] += Float32(n/16)
-        moveSprites!(game,:npcs_all,dirs[3],n)
-        moveSprites!(game,:objects,dirs[3],n)
+        moveSprites!(game,:npcs_all,dirs[DIR_RIGHT],n)
+        moveSprites!(game,:objects,dirs[DIR_RIGHT],n)
+    elseif dir == DIR_RIGHT
+        game.im.c.projection1[1,4] -= Float32(n/16)
+        moveSprites!(game,:npcs_all,dirs[DIR_LEFT],n)
+        moveSprites!(game,:objects,dirs[DIR_LEFT],n)
     end
 
     return
 end
 
-function checkChunks!(game::GameState,dir::Int)
+function checkChunks!(game::GameState,dir::Direction)
     r1 = Int(game.im.c.r1)
     r2 = game.im.c.r2
     cx = game.ctrl.pos1.cx
     cy = game.ctrl.pos1.cy
 
-    modc!(game.ctrl.pos1)
-    modc!(game.ctrl.pos2)
+    if dir == DIR_UP && game.ctrl.pos1.y == 16
+        println("moving chunk")
 
-    if dir == 1 && game.ctrl.pos1[1] < 1
         game.im.c.projection1[2,4] -= 16
 
         shifty!(game.m.idxs,false)
         shifty!(game.m.didxs,!false)
-        loadChunks!(game,game.m.idxs[1,:],cy-r1:cy+r1,fill(cx-r1,r))
-    elseif dir == 2 && game.ctrl.pos1[2] > 16
-        game.im.c.projection1[1,4] += 16
-
-        shiftx!(game.m.idxs,false)
-        shiftx!(game.m.didxs,!false)
-        loadChunks!(game,game.m.idxs[:,end],fill(cy+r1,r),cx-r1:cx+r1)
-    elseif dir == 3 && game.ctrl.pos1[1] > 16
+        loadChunks!(game,game.m.idxs[1,:],cy-r1:cy+r1,fill(cx-r1,r2))
+    elseif dir == DIR_DOWN && game.ctrl.pos1.y == 1
+        println("moving chunk")
         game.im.c.projection1[2,4] += 16
 
         shifty!(game.m.idxs,true)
         shifty!(game.m.didxs,!true)
-        loadChunks!(game,game.m.idxs[end,:],cy-r1:cy+r1,fill(cx+r1,r))
-    elseif dir == 4 && game.ctrl.pos1[2] < 1
+        loadChunks!(game,game.m.idxs[end,:],cy-r1:cy+r1,fill(cx+r1,r2))
+    elseif dir == DIR_LEFT && game.ctrl.pos1.x == 16
+        println("moving chunk")
         game.im.c.projection1[1,4] -= 16
 
         shiftx!(game.m.idxs,true)
         shiftx!(game.m.didxs,!true)
-        loadChunks!(game,game.m.idxs[:,1],fill(cy-r1,r),cx-r1:cx+r1)
+        loadChunks!(game,game.m.idxs[:,1],fill(cy-r1,r2),cx-r1:cx+r1)
+    elseif dir == DIR_RIGHT && game.ctrl.pos1.x == 1
+        println("moving chunk")
+        game.im.c.projection1[1,4] += 16
+
+        shiftx!(game.m.idxs,false)
+        shiftx!(game.m.didxs,!false)
+        loadChunks!(game,game.m.idxs[:,end],fill(cy+r1,r2),cx-r1:cx+r1)
     end
 
     return

@@ -10,6 +10,10 @@ mutable struct MapPosition
         new(MVector(0,0,0,0))
     end
 
+    function MapPosition(x::MVector{4,Int16})
+        new(x)
+    end
+
     function MapPosition(x::AbstractVector{<:Integer})
         @assert length(x) == 4 "Map position vector needs 4 entries."
 
@@ -52,6 +56,7 @@ end
 # Base.iterate(p::MPos,i::Integer) = Base.iterate(getfield(p,1),i)
 Base.copyto!(dest::MPos,src) = Base.copyto!(getfield(dest,1),src)
 Base.copyto!(dest::MPos,src::MPos) = Base.copyto!(getfield(dest,1),getfield(src,1))
+Base.copy(p::MPos) = MPos(copy(getfield(p,1)))
 
 Base.getindex(p::MPos,inds...) = Base.getindex(getfield(p,1),inds...)
 Base.setindex!(p::MPos,X,inds...) = Base.setindex!(getfield(p,1),X,inds...)
@@ -436,7 +441,6 @@ Base.iterate(a::ArrayList,idx::Int) = @views iterate(a.data[1:a.idx],idx)
 function Base.length(a::ArrayList)
     return a.idx
 end
-
 
 function Base.print(a::ArrayList)
     println("")

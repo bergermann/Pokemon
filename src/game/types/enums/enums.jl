@@ -1,5 +1,5 @@
 
-include("lang.jl")
+include("core.jl")
 include("pkmn.jl")
 include("stateflags.jl")
 include("items.jl")

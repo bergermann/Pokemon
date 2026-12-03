@@ -272,27 +272,29 @@ end
 
 
 const dirs = Base.ImmutableDict(
-    0 => MPos( 0, 0, 0, 0),
-    1 => MPos(-1, 0, 0, 0),
-    2 => MPos( 0, 1, 0, 0),
-    3 => MPos( 1, 0, 0, 0),
-    4 => MPos( 0,-1, 0, 0),
+    DIR_NULL  => MPos( 0, 0, 0, 0),
+    DIR_UP    => MPos( 0,-1, 0, 0),
+    DIR_DOWN  => MPos( 0, 1, 0, 0),
+    DIR_LEFT  => MPos(-1, 0, 0, 0),
+    DIR_RIGHT => MPos( 1, 0, 0, 0),
 )
 
-function invdir(dir::Int)
-    return (dir!=0)*((dir+1)%4+1)
+function invdir(dir::Direction)::Direction
+    return Dir((dir!=DIR_NULL)*((UInt8(dir)+0x01)%0x04+0x01))
 end
 
-function getdir(input::Input)::Int
+function getdir(input::Input)::Direction
     if input.up
-        return 1
-    elseif input.right
-        return 2
+        return DIR_UP
     elseif input.down
-        return 3
-    else
-        return 4
+        return DIR_DOWN
+    elseif input.left
+        return DIR_LEFT
+    elseif input.right
+        return DIR_RIGHT
     end
+
+    return DIR_NULL
 end
 
 
@@ -304,7 +306,7 @@ mutable struct Controls
 
     height::Int
     fg::Bool
-    dir::Int            # 1,2,3,4 = N,E,S,W
+    dir::Direction            # 1,2,3,4 = N,E,S,W
 
     walkable::Vector{UInt8} # currently walkable tiles
 
@@ -317,11 +319,11 @@ mutable struct Controls
 
     input::InputState
 
-    function Controls(x::Int,y::Int,cx::Int,cy::Int,h::Int,fg::Bool,dir::Int)
+    function Controls(pos::MPos,h::Int,fg::Bool,dir::Direction)
         new(
-            MPos(x,y,cx,cy),
-            MPos(x,y,cx,cy),
-            MPos(x,y,cx,cy),
+            copy(pos),
+            copy(pos),
+            copy(pos),
             h,fg,dir,
             walkable,
             false,1,-1,1,

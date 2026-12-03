@@ -13,12 +13,14 @@ include("animations/animations.jl")
 
 
 
-function setupGame(windowscale::Int=4,renderdistance::Int=2,maxtextures::Int=64;)
+function setupGame(pos::MPos,dir::Direction,renderdistance::Int=2,windowscale::Int=4;
+        maxtextures::Int=64)
+
     game = GameState(
         0,
         PlayerData("Void",2),
         Im(windowscale,renderdistance,maxtextures),
-        Controls(9,8,2,1,1,false,1),
+        Controls(pos,1,false,dir),
         MapData(renderdistance),
         [],
         PkmnData(),

@@ -166,17 +166,13 @@ function inputMove!(game::GameState,inputs::Inputs)
 
         return
     end
-
-    setEncounter!(game,col)
-    
-    if col == 0x14
-        checkTeleport!(game)
-    end
     
     reverseSpriteW!(game,:mc,dir==DIR_LEFT)
+    
+    setEncounter!(game,col)
+    if col == 0x14; checkTeleport!(game); end
 
     game.ctrl.movec = 1
-
     game.ctrl.movea = true
     game.ctrl.input.move = false
 

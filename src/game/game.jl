@@ -63,9 +63,9 @@ function updateGame!(game::GameState,inputs::Inputs)
     if game.events.active; playEventQueue!(game); end
 
     if game.overworld
-        # arrange sprites here
+        # arrange sprites here FIX
         if game.ctrl.movea; moveMain!(game); end
-        # if !game.ctrl.input.npclock; manageNPCs!(game); end
+        if !game.ctrl.input.npclock; manageNPCs!(game); end
     end
 
     for i in 1:game.callbacks.idx

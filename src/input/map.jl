@@ -13,7 +13,11 @@ function getCollision(game::GameState,pos::MPos,fg::Bool)::UInt8
     return chunk.collision[pos.y,pos.x,1+fg]
 end
 
-function checkWalkable(game::GameState,pos::MPos,fg::Bool,col::UInt8)::Bool
+function getCollision(chunk::ChunkData,pos::MPos,fg::Bool)::UInt8
+    return chunk.collision[pos.y,pos.x,1+fg]
+end
+
+function checkWalkable(game::GameState,pos::MPos,fg::Bool)::Bool
     if abs(game.ctrl.pos1.cx-pos.cx) > game.im.c.r1 ||
             abs(game.ctrl.pos1.cy-pos.cy) > game.im.c.r1
         
@@ -27,7 +31,29 @@ function checkWalkable(game::GameState,pos::MPos,fg::Bool,col::UInt8)::Bool
     end
 
     for object in chunk.objects
-        if return fg == object[].fg && pos == object[].pos; return false; end
+        if fg == object[].fg && pos == object[].pos; return false; end
+    end
+
+    for item in chunk.items
+        if fg == item[].fg && pos == item[].pos; return false; end
+    end
+
+    return getCollision(chunk,pos,fg) in game.ctrl.walkable
+end
+
+function checkWalkable(game::GameState,pos::MPos,fg::Bool,col::UInt8,chunk::ChunkData)::Bool
+    if abs(game.ctrl.pos1.cx-pos.cx) > game.im.c.r1 ||
+            abs(game.ctrl.pos1.cy-pos.cy) > game.im.c.r1
+        
+        return false
+    end
+
+    for npc in chunk.npcs
+        if fg == npc[].fg && (pos == npc[].pos1 || pos == npc[].pos2); return false; end
+    end
+
+    for object in chunk.objects
+        if fg == object[].fg && pos == object[].pos; return false; end
     end
 
     for item in chunk.items
@@ -37,17 +63,20 @@ function checkWalkable(game::GameState,pos::MPos,fg::Bool,col::UInt8)::Bool
     return col in game.ctrl.walkable
 end
 
-checkWalkable(game::GameState,pos::MPos,fg::Bool) =
-    checkWalkable(game,pos,fg,getCollision(game,pos,fg))
+function setEncounter!(game::GameState,col::UInt8)
+    if col==0x06; @info "setting encounter"; end
+
+    game.flags.general[SF_ENCOUNTER] = col==0x06 && rand(UInt8) >= 0x80; return
+end
 
 function checkEncounter!(game::GameState)
-    if !(getCollision(game,game.ctrl.pos_,game.ctrl.fg)==0x06) || rand(UInt8) < 0x80
-        return
+    if game.flags.general[SF_ENCOUNTER]
+        @info "encounter start"
+        game.flags.general[SF_ENCOUNTER] = false
+        game.ctrl.movea = true; game.ctrl.movet = -1
+
+        initBattleWild!(game)
     end
-
-    game.ctrl.movea = true; game.ctrl.movet = -1
-
-    initBattleWild!(game)
 
     return
 end
@@ -86,6 +115,7 @@ function setMovement!(game::GameState,type::Int,length::Int)
 end
 
 
+
 function inputMap!(game::GameState,inputs::Inputs)
     if game.ctrl.input.move
         if !(inputs.up.hold || inputs.down.hold || inputs.left.hold || inputs.right.hold)
@@ -109,14 +139,14 @@ end
 
 function inputMove!(game::GameState,inputs::Inputs)
     dir = getDirection(inputs)
-    copyto!(game.ctrl.pos_,game.ctrl.pos1)
-    add!(game.ctrl.pos_,dirs[dir]); modc!(game.ctrl.pos_)
+    copyto!(game.ctrl.pos_,game.ctrl.pos1); adddir!(game.ctrl.pos_,dir)
 
-    col = getCollision(game,game.ctrl.pos_,game.ctrl.fg)
+    chunk = getChunk(game,game.ctrl.pos_)
+    col = getCollision(chunk,game.ctrl.pos_,game.ctrl.fg)
     
-    println(game.ctrl.pos1,", ",game.ctrl.pos_,", ",checkWalkable(game,game.ctrl.pos_,game.ctrl.fg,col))
+    # println(game.ctrl.pos1,", ",game.ctrl.pos_)
 
-    if !checkWalkable(game,game.ctrl.pos_,game.ctrl.fg,col)
+    if !checkWalkable(game,game.ctrl.pos_,game.ctrl.fg,col,chunk)
         setSpriteIdx!(game,:mc,1)
 
         if game.ctrl.dir != dir
@@ -137,9 +167,11 @@ function inputMove!(game::GameState,inputs::Inputs)
         return
     end
 
-    # if col == 0x14
-    #     checkTeleport!(game)
-    # end
+    setEncounter!(game,col)
+    
+    if col == 0x14
+        checkTeleport!(game)
+    end
     
     reverseSpriteW!(game,:mc,dir==DIR_LEFT)
 
@@ -179,7 +211,7 @@ function getDirection(inputs::Inputs)::Direction
     return 0
 end
 
-function turn!(game::GameState,dir::Int)
+function turn!(game::GameState,dir::Direction)
     game.ctrl.dir = dir
 
     return

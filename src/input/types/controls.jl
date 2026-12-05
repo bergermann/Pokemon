@@ -283,6 +283,14 @@ function invdir(dir::Direction)::Direction
     return Dir((dir!=DIR_NULL)*((UInt8(dir)+0x01)%0x04+0x01))
 end
 
+function turnright(dir::Direction)::Direction
+    return Dir((dir!=DIR_NULL)*(UInt8(dir)%0x04+0x01))
+end
+
+function turnleft(dir::Direction)::Direction
+    return Dir((dir!=DIR_NULL)*((UInt8(dir)+0x02)%0x04+0x01))
+end
+
 function getdir(input::Input)::Direction
     if input.up
         return DIR_UP
@@ -295,6 +303,12 @@ function getdir(input::Input)::Direction
     end
 
     return DIR_NULL
+end
+
+function adddir!(pos::MPos,dir::Direction)
+    add!(pos,dirs[dir]); modc!(pos)
+    
+    return pos
 end
 
 

@@ -83,8 +83,8 @@ end
 
 function createObjectSprite!(game::GameState,object::Object)
     createSprite!(game,object.sprite,:objects,1,9+4*(object.type-1),
-        16*(16*(object.pos[4]-game.ctrl.pos1[4])+(object.pos[2]-game.ctrl.pos1[2])),
-        16*(16*(object.pos[3]-game.ctrl.pos1[3])+(object.pos[1]-game.ctrl.pos1[1])),
+        16*(16*(object.pos.cx-game.ctrl.pos1.cx)+(object.pos.x-game.ctrl.pos1.x)),
+        16*(16*(object.pos.cy-game.ctrl.pos1.cy)+(object.pos.y-game.ctrl.pos1.y)),
         10,3; active=true)
 
     return
@@ -100,8 +100,8 @@ end
 
 function createItemSprite!(game::GameState,item::MapItem)
     createSprite!(game,item.sprite,:objects,1,1,
-        16*(16*(item.pos[4]-game.ctrl.pos[4])+(item.pos[2]-game.ctrl.pos1[2])),
-        16*(16*(item.pos[3]-game.ctrl.pos[3])+(item.pos[1]-game.ctrl.pos1[1])),
+        16*(16*(item.pos.cx-game.ctrl.pos1.cx)+(item.pos.x-game.ctrl.pos1.x)),
+        16*(16*(item.pos.cy-game.ctrl.pos1.cy)+(item.pos.y-game.ctrl.pos1.y)),
         10,3; active=true)
 
     return

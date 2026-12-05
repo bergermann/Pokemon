@@ -40,34 +40,29 @@ function checkChunks!(game::GameState,dir::Direction)
     cy = game.ctrl.pos1.cy
 
     if dir == DIR_UP && game.ctrl.pos1.y == 16
-        println("moving chunk")
-
         game.im.c.projection1[2,4] -= 16
 
         shifty!(game.m.idxs,false)
         shifty!(game.m.didxs,!false)
-        loadChunks!(game,game.m.idxs[1,:],cy-r1:cy+r1,fill(cx-r1,r2))
+        loadChunks!(game,game.m.idxs[1,:],cx-r1:cx+r1,fill(cy-r1,r2))
     elseif dir == DIR_DOWN && game.ctrl.pos1.y == 1
-        println("moving chunk")
         game.im.c.projection1[2,4] += 16
 
         shifty!(game.m.idxs,true)
         shifty!(game.m.didxs,!true)
-        loadChunks!(game,game.m.idxs[end,:],cy-r1:cy+r1,fill(cx+r1,r2))
+        loadChunks!(game,game.m.idxs[end,:],cx-r1:cx+r1,fill(cy+r1,r2))
     elseif dir == DIR_LEFT && game.ctrl.pos1.x == 16
-        println("moving chunk")
         game.im.c.projection1[1,4] -= 16
 
         shiftx!(game.m.idxs,true)
         shiftx!(game.m.didxs,!true)
-        loadChunks!(game,game.m.idxs[:,1],fill(cy-r1,r2),cx-r1:cx+r1)
+        loadChunks!(game,game.m.idxs[:,1],fill(cx-r1,r2),cy-r1:cy+r1)
     elseif dir == DIR_RIGHT && game.ctrl.pos1.x == 1
-        println("moving chunk")
         game.im.c.projection1[1,4] += 16
 
         shiftx!(game.m.idxs,false)
         shiftx!(game.m.didxs,!false)
-        loadChunks!(game,game.m.idxs[:,end],fill(cy+r1,r2),cx-r1:cx+r1)
+        loadChunks!(game,game.m.idxs[:,end],fill(cx+r1,r2),cy-r1:cy+r1)
     end
 
     return

@@ -3,11 +3,8 @@ function findTeleport(game::GameState)
     p = game.ctrl.pos_
 
     for (i,tp) in enumerate(game.m.teleports[1:game.m.teleports.idx])
-        tp_ = tp.tpos
-
-        if game.ctrl.fg==tp.fg &&
-                16*tp_.cx+tp_.x <= 16*p.cx+p.x <= 16*tp_.cx+tp_.x+tp.dx &&
-                16*tp_.cy+tp_.y <= 16*p.cy+p.y <= 16*tp_.cy+tp_.y+tp.dy
+        if game.ctrl.fg==tp.fg && 0 <= 16*p.cx+p.x - 16*tp.pos.cx-tp.pos.x <= tp.dx &&
+                                  0 <= 16*p.cy+p.y - 16*tp.pos.cy-tp.pos.y <= tp.dy
 
             @info "At teleport $(ID(tp.id))."
 
@@ -30,8 +27,8 @@ function checkTeleport!(game::GameState)
 
     lockInput!(game)
 
-    createCC!(game,:scenet,sceneTransition!,(16,8,
-        F(teleport!,(tp,)),F(stateInitMapCtrls!)); active=true,n=1)
+    createCC!(game,:scenet,sceneTransition!,(16,8,F(teleport!,(tp,)),F(stateInitMapCtrls!));
+        active=true,n=1)
 
     return
 end

@@ -9,59 +9,59 @@ function manageStaticNPC!(game::GameState,npc::NPC)
         end
     elseif npc.pattern == 3     # angle
         if npc.c1 == npc.parg1
-            npc.dir = (npc.dir)%4+1
+            npc.dir = turnright(npc.dir)
         elseif npc.c1 == 2*npc.parg1
-            npc.dir = (npc.dir+2)%4+1
+            npc.dir = turnleft(npc.dir)
             npc.c1 = 0
         end
     elseif npc.pattern == 4     # T
         if npc.c1 == npc.parg1
-            npc.dir = (npc.dir)%4+1
+            npc.dir = turnright(npc.dir)
         elseif npc.c1 == 2*npc.parg1
-            npc.dir = (npc.dir)%4+1
+            npc.dir = turnright(npc.dir)
         elseif npc.c1 == 3*npc.parg1
-            npc.dir = (npc.dir+2)%4+1
+            npc.dir = turnleft(npc.dir)
         elseif npc.c1 == 4*npc.parg1
-            npc.dir = (npc.dir+2)%4+1
+            npc.dir = turnleft(npc.dir)
             npc.c1 = 0
         end
     elseif npc.pattern == 5     # T cw
         if npc.c1 == npc.parg1
-            npc.dir = (npc.dir)%4+1
+            npc.dir = turnright(npc.dir)
         elseif npc.c1 == 2*npc.parg1
-            npc.dir = (npc.dir)%4+1
+            npc.dir = turnright(npc.dir)
         elseif npc.c1 == 3*npc.parg1
             npc.dir = invdir(npc.dir)
             npc.c1 = 0
         end
     elseif npc.pattern == 6     # T ccw
         if npc.c1 == npc.parg1
-            npc.dir = (npc.dir+2)%4+1
+            npc.dir = turnleft(npc.dir)
         elseif npc.c1 == 2*npc.parg1
-            npc.dir = (npc.dir+2)%4+1
+            npc.dir = turnleft(npc.dir)
         elseif npc.c1 == 3*npc.parg1
             npc.dir = invdir(npc.dir)
             npc.c1 = 0
         end
     elseif npc.pattern == 7    # cw
         if npc.c1 >= npc.parg1
-            npc.dir = (npc.dir)%4+1
+            npc.dir = turnright(npc.dir)
             npc.c1 = 0
         end
     elseif npc.pattern == 8    # ccw
         if npc.c1 >= npc.parg1
-            npc.dir = (npc.dir+2)%4+1
+            npc.dir = turnleft(npc.dir)
             npc.c1 = 0
         end
     elseif npc.pattern == 9    # random
         if npc.c1 >= 30 && rand(UInt8) < npc.parg1
-            npc.dir = rand(1:4)
+            npc.dir = Direction(rand(1:4))
             npc.c1 = 0
         end
     end
     
-    setSpriteFrame!(game,npc.sprite,1+3*(npc.dir-1-2*(npc.dir==4)))            
-    reverseSpriteW!(game,npc.sprite,npc.dir==4)
+    setSpriteFrame!(game,npc.sprite,1+3*(Int(npc.dir)-1-2*(npc.dir==DIR_LEFT)))            
+    reverseSpriteW!(game,npc.sprite,npc.dir==DIR_LEFT)
 
     npc.c1 += 1
 
@@ -82,35 +82,33 @@ function manageDynamicNPC!(game::GameState,npc::NPC)
             m = moveRectangleNPC!(npc,true)
         end
 
-        @. npc.pos_ = npc.pos1+dirs[npc.dir]
-        # @. npc.mchunk = modc(npc.mpos)+(game.im.c.r1+1)+npc.chunk-game.ctrl.chunk
-        # @. npc.mpos = (npc.mpos+15)%16+1
+        copyto!(npc.pos_,npc.pos1); adddir!(npc.pos_,npc.dir)
 
-        w = isequal(game.ctrl.mchunk,npc.mchunk) &&
-            (isequal(game.ctrl.pos1,npc.mpos) || isequal(game.ctrl.pos2,npc.mpos))
+        w = npc.fg==game.ctrl.fg && (npc.pos_==game.ctrl.pos1 || npc.pos_==game.ctrl.pos2)
 
-        if m && !w && checkWalkable(game,npc.mpos,npc.mchunk,npc.fg+1)
-            @. npc.pos2 = npc.pos1+dirs[npc.dir]
+        if m && !w && checkWalkable(game,npc.pos_,npc.fg)
+            copyto!(npc.pos2,npc.pos_)
 
             # checkChunks!(game,npc) # FIX
 
-            setSpriteFrame!(game,npc.sprite,1+3*(npc.dir-1-2*(npc.dir==4))+1+sum(npc.pos1)%2)
-            reverseSpriteW!(game,npc.sprite,npc.dir==4)
+            setSpriteFrame!(game,npc.sprite,
+                1+3*(Int(npc.dir)-1-2*(npc.dir==DIR_LEFT))+1+sum(npc.pos1[1:2])%2)
+            reverseSpriteW!(game,npc.sprite,npc.dir==DIR_LEFT)
 
-            moveSprite!(game,npc.sprite,dirs[npc.dir][2],dirs[npc.dir][1])
+            moveSprite!(game,npc.sprite,dirs[npc.dir].x,dirs[npc.dir].y)
         else
             npc.c2 = -1
 
-            setSpriteFrame!(game,npc.sprite,1+3*(npc.dir-1-2*(npc.dir==4)))
-            reverseSpriteW!(game,npc.sprite,npc.dir==4)
+            setSpriteFrame!(game,npc.sprite,1+3*(Int(npc.dir)-1-2*(npc.dir==DIR_LEFT)))
+            reverseSpriteW!(game,npc.sprite,npc.dir==DIR_LEFT)
         end
     else
-        moveSprite!(game,npc.sprite,dirs[npc.dir][2],dirs[npc.dir][1])
+        moveSprite!(game,npc.sprite,dirs[npc.dir].x,dirs[npc.dir].y)
 
         if npc.c2 == 8
-            @. npc.pos1 = npc.mpos; 
+            copyto!(npc.pos1,npc.pos2); 
     
-            setSpriteFrame!(game,npc.sprite,1+3*(npc.dir-1-2*(npc.dir==4)))
+            setSpriteFrame!(game,npc.sprite,1+3*(Int(npc.dir)-1-2*(npc.dir==DIR_LEFT)))
         end
     end
 
@@ -143,17 +141,17 @@ function moveRandomNPC!(npc::NPC)
     end
 
     if rand(UInt8) <= npc.parg1
-        npc.dir = rand(1:4)
+        npc.dir = Direction(rand(1:4))
     else
         return false
     end
 
     if rand(Bool); npc.c1 = 0; return false; end
 
-    dh = abs((npc.pos1[1]-npc.posh[1])+16*(npc.pos1[3]-npc.posh[3])+dirs[npc.dir][1])
-    dw = abs((npc.pos1[2]-npc.posh[2])+16*(npc.pos1[4]-npc.posh[4])+dirs[npc.dir][2])
+    dx = abs((npc.pos1.x-npc.posh.x)+16*(npc.pos1.cx-npc.posh.cx)+dirs[npc.dir].x)
+    dy = abs((npc.pos1.y-npc.posh.y)+16*(npc.pos1.cy-npc.posh.cy)+dirs[npc.dir].y)
 
-    if dh <= npc.parg2 && dw <= npc.parg2
+    if dx <= npc.parg2 && dy <= npc.parg2
         npc.c1 = 16; return true
     else
         return false
@@ -162,15 +160,15 @@ end
 
 
 function moveLinearNPC!(npc::NPC)
-    if npc.dir == 1 || npc.dir == 3
-        dr = (npc.pos1[1]-npc.posh[1])+16*(npc.pos1[3]-npc.posh[3])   
+    if npc.dir == DIR_LEFT || npc.dir == DIR_RIGHT
+        dr = (npc.pos1.x-npc.posh.x)+16*(npc.pos1.cx-npc.posh.cx)   
     else
-        dr = (npc.pos1[2]-npc.posh[2])+16*(npc.pos1[4]-npc.posh[4])
+        dr = (npc.pos1.y-npc.posh.y)+16*(npc.pos1.cy-npc.posh.cy)
     end
 
-    if dr >= npc.parg1 && (npc.dir == 1 || npc.dir == 2)
+    if dr >= npc.parg1 && (npc.dir == DIR_UP || npc.dir == DIR_RIGHT)
         npc.dir = invdir(npc.dir)
-    elseif dr <= -npc.parg2 && (npc.dir == 3 || npc.dir == 4)
+    elseif dr <= -npc.parg2 && (npc.dir == DIR_DOWN || npc.dir == DIR_LEFT)
         npc.dir = invdir(npc.dir)
     end
 
@@ -178,17 +176,17 @@ function moveLinearNPC!(npc::NPC)
 end
 
 function moveAngleNPC!(npc::NPC)
-    dh = abs((npc.pos1[1]-npc.posh[1])+16*(npc.pos1[3]-npc.posh[3]))
-    dw = abs((npc.pos1[2]-npc.posh[2])+16*(npc.pos1[4]-npc.posh[4]))
+    dx = abs((npc.pos1.x-npc.posh.x)+16*(npc.pos1.cx-npc.posh.cx))
+    dy = abs((npc.pos1.y-npc.posh.y)+16*(npc.pos1.cy-npc.posh.cy))
 
-    if dh == 0 && dw == 0 && npc.c1 == 3
-        npc.dir = (npc.dir)%4+1     # turn right
+    if dx == 0 && dy == 0 && npc.c1 == 3
+        npc.dir = turnright(npc.dir)
         npc.c1 = 0
-    elseif (dh >= npc.parg1 || dw >= npc.parg2) && iseven(npc.c1)
+    elseif (dx >= npc.parg1 || dy >= npc.parg2) && iseven(npc.c1)
         npc.dir = invdir(npc.dir)
         npc.c1 += 1
-    elseif dh == 0 && dw == 0 && npc.c1 == 1
-        npc.dir = (npc.dir+2)%4+1   # turn left
+    elseif dx == 0 && dy == 0 && npc.c1 == 1
+        npc.dir = turnleft(npc.dir)
         npc.c1 += 1
     end
 
@@ -196,14 +194,14 @@ function moveAngleNPC!(npc::NPC)
 end
 
 function moveRectangleNPC!(npc::NPC,ccw::Bool)
-    dh = abs((npc.pos1[1]-npc.posh[1])+16*(npc.pos1[3]-npc.posh[3]))
-    dw = abs((npc.pos1[2]-npc.posh[2])+16*(npc.pos1[4]-npc.posh[4]))
+    dx = abs((npc.pos1.x-npc.posh.x)+16*(npc.pos1.cx-npc.posh.cx))
+    dy = abs((npc.pos1.y-npc.posh.y)+16*(npc.pos1.cy-npc.posh.cy))
 
-    if (dh == 0 && dw == 0 && npc.c1 == 3) ||
-            (((dh==npc.parg1 && dw==0) || (dh==0 && dw==npc.parg2)) && iseven(npc.c1)) ||
-            (dh == npc.parg1 && dw == npc.parg2) && npc.c1 == 1
+    if (dx == 0 && dy == 0 && npc.c1 == 3) ||
+            (((dy==npc.parg1 && dx==0) || (dy==0 && dx==npc.parg2)) && iseven(npc.c1)) ||
+              (dy==npc.parg1 && dx==npc.parg2) && npc.c1 == 1
 
-        npc.dir = (npc.dir+2*ccw)%4+1
+        npc.dir = ccw ? turnleft(npc.dir) : turnright(npc.dir)
         npc.c1 += 1; npc.c1 %= 4 
     end
     

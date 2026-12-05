@@ -184,31 +184,28 @@ function playEvent!(game::GameState)
     elseif c == 11  # npcadd 2
         rd = Int(game.im.c.r1)+1
         
-        cy = game.ctrl.chunk.x+e[6]
-        cx = game.ctrl.chunk.y+e[5]
+        pos = MPos(e[8],e[7],game.ctrl.pos1.cx+e[6],game.ctrl.pos1.cy+e[5])
+        chunk = getChunk(pos)
         
-        target = game.m.idxs[e[6]+rd,e[5]+rd]
-        # target = game.m.idxs[3,3]
-        id = ID(cx,cy,length(game.m.chunkdata[target].npcs)+1)
+        id = ID(pos.cx,pos.cy,length(chunk.npcs)+1)
         push!(game.m.npcids,id)
 
         sid = game.events.queue.npcs[e[3]]
         spriteid = e[4]; dir = e[9]
-        x = e[7]; y = e[8]
         
         l = 1
-        println("adding npc $id at cx=",cx,", cy=",cy,", x=",x,", y=",y)
+        println("adding npc $id at $pos")
         println("spriteid: ",sid)
 
         npc_ = NPC(
             id,
-            MPos(x,y,cy,cx),               # current position
-            MPos(x,y,cy,cx),               # next position
-            MPos(x,y,cy,cx),               # planned position
-            MPos(x,y,cy,cx),               # home position
+            pos,                    # current position
+            copy(pos),              # next position
+            copy(pos),              # planned position
+            copy(pos),              # home position
             height,fg,dir,
 
-            game.m.chunkdata[target].height[y,x]*(l==1),
+            chunk.height[x,y]*(l==1),
             l==2,
             dir,
 
@@ -230,12 +227,10 @@ function playEvent!(game::GameState)
         )
 
         push!(game.m.npcs,npc_)
-        push!(game.m.chunkdata[target].npcs,Ref(npc_))
+        push!(chunk[target].npcs,Ref(npc_))
         
         createNPCSprite!(game,npc_)
     elseif c == 12  # npc del
-        rd = Int(game.im.c.r1)+1
-
         id = game.events.queue.npcs[e[3]]
 
         idx = findfirst(x->x.sprite==id,game.m.npcs.data[1:game.m.npcs.idx])
@@ -244,10 +239,9 @@ function playEvent!(game::GameState)
         popat!(game.m.npcids,idx)
         popat!(game.m.npcs,idx)
 
-        dx = npc.chunk.x-game.ctrl.chunk.x; dy = npc.chunk.y-game.ctrl.chunk.y
-        target = game.m.idxs[dy+rd,dx+rd]
-        idx = findfirst(x->x[].sprite==id,game.m.chunkdata[target].npcs)
-        popat!(game.m.chunkdata[target].npcs,idx)
+        chunk = getChunk(npc.pos1)
+        idx = findfirst(x->x[].sprite==id,chunk.npcs)
+        popat!(chunk.npcs,idx)
     elseif c == 13  # npc walk
         id = game.events.queue.npcs[e[3]]
         idx = findfirst(x->x.sprite==id,game.m.npcs.data[1:game.m.npcs.idx])

@@ -44,12 +44,11 @@ function initBattleWild!(game::GameState)
 end
 
 function findArea(game::GameState)::Matrix{UInt16}
-    p = game.ctrl.mpos
-    c = game.ctrl.chunk
+    p = game.ctrl.pos_
 
     for ar in game.m.areas.data[1:game.m.areas.idx]
-        if 16*(ar.cx-c.x)+ar.px <= p.x <= 16*(ar.cx-c.x)+ar.px+ar.dx &&
-                16*(ar.cy-c.y)+ar.py <= p.y <= 16*(ar.cy-c.y)+ar.py+ar.dy
+        if 0 <= 16*p.cx+p.x - 16*ar.pos.cx-ar.pos.x <= ar.dx &&
+           0 <= 16*p.cy+p.y - 16*ar.pos.cy-ar.pos.y <= ar.dy
 
             @info "Me when i'm in area $(ar.id)."
 

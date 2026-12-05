@@ -50,14 +50,15 @@ function moveWalk!(game::GameState)
 
         add!(game.ctrl.pos1,dirs[dir])
         modc!(game.ctrl.pos1)
-        checkChunks!(game,dir)
     elseif game.ctrl.movec >> 4 == game.ctrl.movel
         game.ctrl.input.move = true
 
         game.ctrl.movec = -1
         game.ctrl.movea = false
 
-        # checkEncounter!(game)
+        checkChunks!(game,dir)
+        checkEncounter!(game)
+
 
         return
     end
@@ -95,7 +96,6 @@ function moveRun!(game::GameState)
 
         add!(game.ctrl.pos1,dirs[dir])
         modc!(game.ctrl.pos1)
-        checkChunks!(game,dir)
     elseif game.ctrl.movec >> 3 == game.ctrl.movel
         game.ctrl.input.move = true
 

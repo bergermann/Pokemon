@@ -336,7 +336,8 @@ function loadTeleports!(game::GameState,cx::Integer,cy::Integer)
             end
 
             push!(game.m.teleports,Teleport(id,
-                MPos(tp[5],tp[5],tp[7],tp[8]),
+                MPos(tp[5],tp[6],tp[8],tp[7]),
+                DIR_NULL,
                 MPos(tp[2],tp[1],cx,cy),tp[3],
                 tp[4],l==2,tp[9]))
 
@@ -364,7 +365,7 @@ function loadEvents!(game::GameState,cx::Integer,cy::Integer)
                 Event(id,
                     MPos(event[2],event[1],cx,cy),
                     event[3],event[4],
-                    l==2,event[5:6]...,events[event[7]]...))
+                    l==2,event[5],Dir(event[6]),events[event[7]]...))
 
             i += 1
         end

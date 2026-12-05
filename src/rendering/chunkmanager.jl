@@ -83,7 +83,7 @@ end
 function loadChunksAll!(game::GameState; reset::Bool=true)
     rd = Int(game.im.c.r1)
 
-    c = game.ctrl.pos1
+    p = game.ctrl.pos1; println(p)
 
     if reset
         @inbounds @simd for i in eachindex(game.m.idxs)
@@ -95,7 +95,7 @@ function loadChunksAll!(game::GameState; reset::Bool=true)
     unloadChunksAll!(game)
 
     for i in -rd:rd, j in -rd:rd
-        loadChunk!(game,game.m.idxs[j+rd+1,i+rd+1],c.cx+i,c.cy+j)
+        loadChunk!(game,game.m.idxs[j+rd+1,i+rd+1],p.cx+i,p.cy+j)
     end
 
     updateChunkIdxs(game)

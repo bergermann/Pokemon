@@ -33,17 +33,18 @@ function checkTeleport!(game::GameState)
     return
 end
 
-function teleport!(game::GameState,tpos::MPos,dir::Int)
+function teleport!(game::GameState,tpos::MPos,dir::Direction)
     copyto!(game.ctrl.pos1,tpos)
-    copyto!(game.ctrl.pos2,game.ctrl.pos1)
+    copyto!(game.ctrl.pos2,tpos)
+    copyto!(game.ctrl.pos_,tpos)
     
     turn!(game,dir)
     
     setProjection!(game)
     loadChunksAll!(game); createMapSprites!(game)
-    setSpriteFrame!(game,:mc,1+3*(dir-1-2*(dir == 4)))
+    setSpriteFrame!(game,:mc,1+3*(Int(dir)-1-2*(dir==DIR_LEFT)))
 
-    game.flags.general[0xc8] = false
+    game.flags.general[SF_HEALED] = false
     
     return
 end

@@ -1,12 +1,12 @@
 
 function eventHealCenter!(game::GameState,(ignore,)::Tuple{Bool})
-    if game.flags.general[0xc8]*!ignore
+    if game.flags.general[SF_HEALED]*!ignore
         stateSetDialogue!(game,game.str[2][5:5])
 
         return
     end
 
-    game.flags.general[0xc8] = true
+    game.flags.general[SF_HEALED] = true
 
     healAll!(game)
 

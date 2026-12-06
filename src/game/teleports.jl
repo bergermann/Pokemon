@@ -23,8 +23,6 @@ function checkTeleport!(game::GameState)
 
     tp = game.m.teleports[idx]
 
-    display(tp)
-
     lockInput!(game)
 
     createCC!(game,:scenet,sceneTransition!,(16,8,F(teleport!,(tp,)),F(stateInitMapCtrls!));
@@ -33,21 +31,22 @@ function checkTeleport!(game::GameState)
     return
 end
 
-function teleport!(game::GameState,tpos::MPos,dir::Int)
+function teleport!(game::GameState,tpos::MPos,dir::Direction)
     copyto!(game.ctrl.pos1,tpos)
-    copyto!(game.ctrl.pos2,game.ctrl.pos1)
+    copyto!(game.ctrl.pos2,tpos)
+    copyto!(game.ctrl.pos_,tpos)
     
-    turn!(game,dir)
+    if dir != DIR_NULL
+        turn!(game,dir); setSpriteFrame!(game,:mc,1+3*(Int(dir)-1-2*(dir==DIR_LEFT)))
+    end
     
     setProjection!(game)
     loadChunksAll!(game); createMapSprites!(game)
-    setSpriteFrame!(game,:mc,1+3*(dir-1-2*(dir == 4)))
 
-    game.flags.general[0xc8] = false
+    game.flags.general[SF_HEALED] = false
     
     return
 end
 
-teleport!(game::GameState,tpos::MPos) = teleport!(game,tpos,game.ctrl.dir)
-
-teleport!(game::GameState,(tp,)::Tuple{Teleport}) = teleport!(game,tp.pos)
+teleport!(game::GameState,tpos::MPos) = teleport!(game,tpos,DIR_NULL)
+teleport!(game::GameState,(tp,)::Tuple{Teleport}) = teleport!(game,tp.tpos,tp.dir)

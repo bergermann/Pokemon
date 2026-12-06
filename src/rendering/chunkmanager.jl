@@ -83,7 +83,7 @@ end
 function loadChunksAll!(game::GameState; reset::Bool=true)
     rd = Int(game.im.c.r1)
 
-    c = game.ctrl.pos1
+    p = game.ctrl.pos1; println(p)
 
     if reset
         @inbounds @simd for i in eachindex(game.m.idxs)
@@ -95,7 +95,7 @@ function loadChunksAll!(game::GameState; reset::Bool=true)
     unloadChunksAll!(game)
 
     for i in -rd:rd, j in -rd:rd
-        loadChunk!(game,game.m.idxs[j+rd+1,i+rd+1],c.cx+i,c.cy+j)
+        loadChunk!(game,game.m.idxs[j+rd+1,i+rd+1],p.cx+i,p.cy+j)
     end
 
     updateChunkIdxs(game)
@@ -336,7 +336,8 @@ function loadTeleports!(game::GameState,cx::Integer,cy::Integer)
             end
 
             push!(game.m.teleports,Teleport(id,
-                MPos(tp[5],tp[5],tp[7],tp[8]),
+                MPos(tp[5],tp[6],tp[8],tp[7]),
+                DIR_NULL,
                 MPos(tp[2],tp[1],cx,cy),tp[3],
                 tp[4],l==2,tp[9]))
 
@@ -364,7 +365,7 @@ function loadEvents!(game::GameState,cx::Integer,cy::Integer)
                 Event(id,
                     MPos(event[2],event[1],cx,cy),
                     event[3],event[4],
-                    l==2,event[5:6]...,events[event[7]]...))
+                    l==2,event[5],Dir(event[6]),events[event[7]]...))
 
             i += 1
         end

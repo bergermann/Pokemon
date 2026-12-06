@@ -23,8 +23,8 @@ function findEvent(game::GameState)::Event
     p = game.ctrl.pos_
 
     for ev in game.m.events[1:game.m.events.idx]
-        if ev.fg==game.ctrl.fg && 0 <= 16*p.cx+p.x - 16*ev.pos.cx-ev.pos.px <= ev.dx &&
-                                  0 <= 16*p.cy+p.y - 16*ev.pos.cy-ev.pos.py <= ev.dy
+        if ev.fg==game.ctrl.fg && 0 <= 16*p.cx+p.x - 16*ev.pos.cx-ev.pos.x <= ev.dx &&
+                                  0 <= 16*p.cy+p.y - 16*ev.pos.cy-ev.pos.y <= ev.dy
 
             @info "At event $(ev.id)."
 

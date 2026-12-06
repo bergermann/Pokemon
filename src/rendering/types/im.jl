@@ -27,6 +27,7 @@ mutable struct Im
     b::Backgrounds
     c::Chunks
     s::Sprites
+    w::WeatherEffects
     f::Frames
     text::Texts
 
@@ -51,6 +52,8 @@ mutable struct Im
         checkError("program creation sprites")
         programs[5] = getProgram("background.vert","background.frag")
         checkError("program creation background")
+        programs[6] = getProgram("rain.vert","basic array.frag")
+        checkError("program creation rain")
         programs[15] = getProgram("basic.vert","postprocess.frag")
         checkError("program creation postprocess")
         programs[16] = getProgram("basic.vert","basic.frag")
@@ -73,6 +76,7 @@ mutable struct Im
             Backgrounds(),
             Chunks(renderdistance),
             Sprites(),
+            WeatherEffects(),
             Frames(),
             Texts(),
         )

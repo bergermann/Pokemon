@@ -6,27 +6,29 @@ layout (location = 1) in vec2 texcoord;
 uniform uint frame;
 uniform uint frame0;
 uniform float speed;
-uniform int screenoffset;
+uniform ivec2 screenoffset;
 uniform sampler1D noise;
 
 out vec3 texCoord;
 
-const float lifetime = 240.0;
+const float lifetime = 256.0;
 
 void main() {
-    float x; float y; int i; int iter; float time;
-    float x0; float y0;
+    float x; float x0;
+    float y; float y0;
+    float i; int iter;
+    float time;
 
-    iter = int(frame-frame0)%int(lifetime);
+    iter = int(floor(float(frame-frame0)*(1.0/lifetime)));
 
-    x0 = 2*noise[(iter+gl_InstanceID  )%noise.length]-1;
-    y0 = 2*noise[(iter+gl_InstanceID+1)%noise.length]-1;
+    x0 = 2.0*noise[mod(iter+gl_InstanceID  ,noise.length)]-1.0;
+    y0 = 2.0*noise[mod(iter+gl_InstanceID+1,noise.length)]-1.0;
 
-    time = speed*(float(int(frame-frame0))/lifetime);
+    time = mod(speed*float(frame-frame0),lifetime);
 
-    x = x0 - max(time,0.9) - screenoffset.x;
-    y = y0 + 2*max(time,0.9) + screenoffset.y;
-    i = 1*(time>0.91)+1*(time>0.94)+1*(time>0.97);
+    x = x0 -     max(time,0.91) - screenoffset.x;
+    y = y0 + 2.0*max(time,0.91) + screenoffset.y;
+    i = 1.0*(time>0.91)+1.0*(time>0.94)+1.0*(time>0.97);
 
     texCoord = vec3(texcoord,i);
     gl_Position = vec4(position.x+x, position.y+y, 0.0, 1.0);

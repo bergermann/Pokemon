@@ -3,8 +3,6 @@ include("core.jl")
 include("pkmn.jl")
 include("stateflags.jl")
 include("items.jl")
-include("abilities.jl")
-include("weather.jl")
 
 Base.:(==)(x::Integer,y::T) where T <: Enum = T(x) == y
 Base.:(==)(y::T,x::Integer) where T <: Enum = T(x) == y

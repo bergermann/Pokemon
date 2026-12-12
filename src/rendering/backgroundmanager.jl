@@ -24,6 +24,8 @@ function createBackground!(game::GameState,name::Symbol,path::String,x::Int,y::I
         w,h,1,1,
     ]#; buffer[1:4:end] .-= w/2; buffer[2:4:end] .-= h/2
 
+    # is the background texture even properly attached here?? FIX
+
     glBindVertexArray(b.vao)
     glBindBuffer(GL_ARRAY_BUFFER,b.vbo)
     checkError("create bg 1")

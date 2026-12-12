@@ -6,6 +6,7 @@ include("opengl/opengl.jl")
 include("backgroundmanager.jl")
 include("texturemanager.jl")
 include("chunkmanager.jl")
+include("weathermanager.jl")
 include("framemanager.jl")
 include("textmanager.jl")
 include("spritemanager.jl")
@@ -52,6 +53,8 @@ function render(game::GameState)
 
     glViewport(0,0,game.im.windowsize.width,game.im.windowsize.height)
     drawPostProcess(game)
+
+    drawWeather(game)
 
     GLFW.SwapBuffers(game.im.window); checkError("swap")
 

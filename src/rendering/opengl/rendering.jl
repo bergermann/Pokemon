@@ -206,3 +206,33 @@ function drawPostProcess(game::GameState)
 
     return
 end
+
+
+
+function drawWeather(game::GameState)
+    glUseProgram(game.im.programs[6])
+
+    
+    # uniform uint frame;
+    # uniform uint frame0;
+    # uniform float speed;
+    # uniform ivec2 offset;
+
+    glUniform1ui(game.im.w.ulocframe,game.frame)
+    glUniform1ui(game.im.w.ulocframe0,game.im.w.frame0)
+    glUniform1f(game.im.w.ulocspeed,game.im.w.speed)
+    glUniform2i(game.im.w.ulocoffset,Int32(0),Int32(0))
+    
+    glActiveTexture(GL_TEXTURE0); checkError("W.2")
+    bindATexture(game,:rain)
+
+
+
+    glBindVertexArray(game.im.w.vao)
+
+    glDrawArraysInstanced(GL_TRIANGLES,0,6,8)
+
+    checkError("W")
+
+    return
+end

@@ -40,6 +40,7 @@ function setupGame(pos::MPos,dir::Direction,renderdistance::Int=2,windowscale::I
 
     setupBackgrounds(game)
     setupChunks(game)
+    setupWeather(game)
     setupFrames(game)
     setupFonts(game)
     setupSprites(game)

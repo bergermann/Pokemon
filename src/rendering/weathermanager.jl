@@ -1,16 +1,17 @@
 
-colors = [
-    [0.,0.063,0.3,0.6],    # night
-    []
+const colors = [
+    [0.00,0.063,0.30,0.60],    # night
+    [0.75,0.064,0.50,0.25],    # evening
+    [0.00,0.063,0.30,0.30],    # rain
 ]
 
 
 
-colors = [
-    [0x00,0x10,0x4b,0x99],  # night
-    [0xbc,0xa3,0x80,0x40],  # evening
-    [0x00,0x10,0x4b,0x40],  # rain
-]
+# colors = [
+#     [0x00,0x10,0x4b,0x99],  # night
+#     [0xbc,0xa3,0x80,0x40],  # evening
+#     [0x00,0x10,0x4b,0x40],  # rain
+# ]
 
 function setupWeather(game::GameState)
     game.im.w.frame0 = UInt32(0)
@@ -28,10 +29,13 @@ function setupWeather(game::GameState)
     w, h = 16, 32
     
     buffer = Float32[
-        0,0,0,0,
-        w,0,1,0,
-        0,h,0,1,
-        w,h,1,1,
+        -w/2, -h/2,  0.0, 1.0,
+        -w/2,  h/2,  0.0, 0.0,
+         w/2,  h/2,  1.0, 0.0,
+
+        -w/2, -h/2,  0.0, 1.0,
+         w/2,  h/2,  1.0, 0.0,
+         w/2, -h/2,  1.0, 1.0,
     ]
 
     glBindVertexArray(game.im.w.vao)

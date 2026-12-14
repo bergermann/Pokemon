@@ -36,9 +36,6 @@ function init(pos::MPos,dir::Direction,renderdistance::Int,windowscale::Int)
     GC.enable(false)
     GC.@preserve game sceneTransition!
 
-    game.im.l.colorw = [1.0,1.0,1.0,0.0]
-    game.im.l.colors = [1.0,1.0,1.0,1.0]
-
     return game, inputs
 end
 
@@ -80,6 +77,9 @@ function main(; pos::MPos=MPos(5,5,1,1),dir::Direction=DIR_DOWN,
         renderdistance::Int=2,windowscale::Int=4)
     
     global game, inputs = init(pos,dir,renderdistance,windowscale)
+
+    game.im.l.colorw = colors[1]
+    game.im.l.colors = [1.0,1.0,1.0,1.0]
 
     setInventoryTest!(game.p.inventory)
     

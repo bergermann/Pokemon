@@ -18,33 +18,24 @@ float hash(float p) {
     return fract(p);
 }
 
+float m(float x) {
+    return x-floor(x)*sign(x);
+}
+
 void main() {
-    const float lifetime = 256.0;
+    const float lifetime = 30.0;
 
-    float x; float x0;
-    float y; float y0;
-    float i; int iter;
-    float time;
+    float f = float(frame-frame0)-301.0*hash(float(gl_InstanceID));
+    float iter = int(floor(f*(1.0/lifetime)));
+    float time = 1.0-m(speed*f*(1.0/lifetime));
+    float i = float(time < 0.3) + float(time < 0.2) + float(time < 0.1);
+    
+    float x0 = 256.0*hash(float(100*iter+gl_InstanceID))-128.0;
+    float y0 = 192.0*hash(x0)-96.0;
 
-    iter = int(floor(float(frame-frame0)*(1.0/lifetime)));
+    float x = x0 +     128.0*max(time-0.3,0.0);
+    float y = y0 + 2.0*128.0*max(time-0.3,0.0);
 
-    // // x0 = 2.0*noise[mod(iter+gl_InstanceID  ,noise.length)]-1.0;
-    // // y0 = 2.0*noise[mod(iter+gl_InstanceID+1,noise.length)]-1.0;
-    x0 = 2.0*hash(float(100*iter+gl_InstanceID));
-    y0 = 2.0*hash(x0);
-
-    time = mod(speed*float(frame-frame0),lifetime);
-
-    x = x0 -     max(time,0.91) - offset.x;
-    y = y0 + 2.0*max(time,0.91) + offset.y;
-    i = float(time > 0.91) + float(time > 0.94) + float(time > 0.97);
-    // i = 1.0*(time > 0.91)+1.0*(time>0.94)+1.0*(time>0.97);
-
-    // texCoord = vec3(texcoord,i);
-    // gl_Position = vec4((position.x)*1.0/240.0+x, (position.y)*1.0/160.+y, 0.0, 1.0);
-
-    // x0 = hash(float(iter+gl_InstanceID));
-
-    texCoord = vec3(texcoord,0);
-    gl_Position = vec4(position.x/32.0, position.y/32.0, 0.0, 1.0);
+    texCoord = vec3(texcoord,i);
+    gl_Position = vec4((position.x+x)/120.0, (position.y+y)/80.0, 0.0, 1.0);
 }

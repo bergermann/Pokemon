@@ -17,7 +17,8 @@ function getProgram(paths::AbstractString...)
         type = shadertype(file)
         shader = glCreateShader(type); checkError("P.1.$i.1")
 
-        source = Vector{UInt8}(read(open(joinpath("src","rendering","shaders",file)),String))
+        f = open(joinpath("src","rendering","shaders",file))
+        source = Vector{UInt8}(read(f,String)); close(f)
         sourceptrs = Ptr{UInt8}[pointer(source)]
         glShaderSource(shader, 1, sourceptrs, Ref{GLint}(length(source)))
         checkError("P.1.$i.2")

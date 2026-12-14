@@ -50,11 +50,11 @@ function render(game::GameState)
     drawFrames(game)
     drawTexts(game)
     drawSprites(game)
+    
+    drawWeather(game)
 
     glViewport(0,0,game.im.windowsize.width,game.im.windowsize.height)
     drawPostProcess(game)
-
-    drawWeather(game)
 
     GLFW.SwapBuffers(game.im.window); checkError("swap")
 

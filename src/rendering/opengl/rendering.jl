@@ -3,6 +3,7 @@ function drawBackgrounds(game::GameState)
     glUseProgram(game.im.programs[5]); checkError("B.0")
     
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
+    glFramebufferTexture(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0)
     glClear(GL_COLOR_BUFFER_BIT)
     
     for (name,b) in game.im.b.backgrounds
@@ -25,9 +26,9 @@ function drawBackgrounds(game::GameState)
         glDrawArrays(GL_TRIANGLE_STRIP,0,4); checkError("B.6")
     end
 
-    glBindTexture(GL_TEXTURE_2D,0); checkError("B.8")
+    glBindTexture(GL_TEXTURE_2D,0)
+    glBindBuffer(GL_ARRAY_BUFFER,0)
     glBindVertexArray(0)
-    glBindBuffer(GL_ARRAY_BUFFER,0); checkError("B.9")
 
     return
 end
@@ -70,8 +71,10 @@ function drawMap(game::GameState)
     glBindTexture(GL_TEXTURE_BUFFER,0)
 
     glActiveTexture(GL_TEXTURE0)
-    glBindTexture(GL_TEXTURE_2D,0); checkError("C.7")
-    glBindVertexArray(0); checkError("C.8")
+    glBindTexture(GL_TEXTURE_2D,0)
+
+    glBindBuffer(GL_ARRAY_BUFFER,0)
+    glBindVertexArray(0)
 
     return
 end
@@ -96,9 +99,9 @@ function drawSprites(game::GameState)
         glDrawArrays(GL_POINTS,0,sheet.maxsprites)
     end
 
-    glBindTexture(GL_TEXTURE_2D,0); checkError("S.6")
+    glBindTexture(GL_TEXTURE_2D_ARRAY,0)
     glBindBuffer(GL_ARRAY_BUFFER,0)
-    glBindVertexArray(0); checkError("S.7")
+    glBindVertexArray(0)
 
     return
 end
@@ -123,6 +126,7 @@ function drawFrames(game::GameState)
     glUseProgram(game.im.programs[2]); checkError("F.1")
 
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
+    glFramebufferTexture(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0)
 
     bindTexture(game,:frame)
     glBindVertexArray(game.im.f.vao); checkError("F.2")
@@ -143,8 +147,8 @@ function drawFrames(game::GameState)
     end
 
     glBindTexture(GL_TEXTURE_2D,0)
+    glBindBuffer(GL_ARRAY_BUFFER,0)
     glBindVertexArray(0)
-    glBindBuffer(GL_ARRAY_BUFFER,0); checkError("F.8")
 
     return
 end
@@ -160,7 +164,6 @@ function drawTexts(game::GameState)
         if !text.active
             continue
         end
-        # println("Text: ",name)
 
         glFramebufferTextureLayer(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,
             game.im.l.tex,0,Int(text.pos[3])-1); checkError("T.01")
@@ -175,9 +178,9 @@ function drawTexts(game::GameState)
         glDrawArrays(GL_TRIANGLES,0,text.nchar*6)
     end
 
-    glBindTexture(GL_TEXTURE_2D,0); checkError("T.8")
+    glBindTexture(GL_TEXTURE_2D,0)
+    glBindBuffer(GL_ARRAY_BUFFER,0)
     glBindVertexArray(0)
-    glBindBuffer(GL_ARRAY_BUFFER,0); checkError("T.9")
 
     return
 end
@@ -211,28 +214,29 @@ end
 
 function drawWeather(game::GameState)
     glUseProgram(game.im.programs[6])
-
     
-    # uniform uint frame;
-    # uniform uint frame0;
-    # uniform float speed;
-    # uniform ivec2 offset;
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
+    glFramebufferTextureLayer(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0,4)
 
     glUniform1ui(game.im.w.ulocframe,game.frame)
     glUniform1ui(game.im.w.ulocframe0,game.im.w.frame0)
     glUniform1f(game.im.w.ulocspeed,game.im.w.speed)
     glUniform2i(game.im.w.ulocoffset,Int32(0),Int32(0))
     
-    glActiveTexture(GL_TEXTURE0); checkError("W.2")
-    bindATexture(game,:rain)
-
-
+    bindATexture(game,:rain); checkError("W.1")
 
     glBindVertexArray(game.im.w.vao)
+    glBindBuffer(GL_ARRAY_BUFFER,game.im.w.vbo)
 
-    glDrawArraysInstanced(GL_TRIANGLES,0,6,8)
+    glDrawArraysInstanced(GL_TRIANGLES,0,6,64)
 
     checkError("W")
+
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,0)
+
+    glBindTexture(GL_TEXTURE_2D,0)
+    glBindVertexArray(0)
+    glBindBuffer(GL_ARRAY_BUFFER,0)
 
     return
 end

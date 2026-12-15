@@ -16,15 +16,13 @@ const colors = [
 function setupWeather(game::GameState)
     game.im.w.frame0 = UInt32(0)
     game.im.w.speed = 1.0
-    # game.im.w.noise = rand(Float32,128)
 
     game.im.w.ulocframe = glGetUniformLocation(game.im.programs[6],"frame")
     game.im.w.ulocframe0 = glGetUniformLocation(game.im.programs[6],"frame0")
     game.im.w.ulocspeed = glGetUniformLocation(game.im.programs[6],"speed")
-    game.im.w.ulocoffset = glGetUniformLocation(game.im.programs[6],"screenoffset")
-    # game.im.w.ulocnoise = glGetUniformLocation(game.im.programs[6],"noise")
+    game.im.w.ulocoffset = glGetUniformLocation(game.im.programs[6],"offset")
     
-    loadArrayTexture!(game,"weather",["rain1.png","rain2.png","rain3.png","rain4.png"],:rain,16,32)
+    loadArrayTexture!(game,"weather",["rain.png"],:rain,16,32)
     
     w, h = 16, 32
     

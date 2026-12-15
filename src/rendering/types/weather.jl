@@ -9,7 +9,7 @@ mutable struct WeatherEffects
 
     frame0::UInt32
     speed::Float32
-    noise::Vector{Float64}
+    offset::Vector{Int32}
 
     ulocframe::Int32
     ulocframe0::Int32
@@ -25,7 +25,7 @@ mutable struct WeatherEffects
         new(
             vao[1],vbo[1],tex[1],
             W_NORMAL,
-            0,1.,Float64[],
+            0,1.,Int32[0,0],
             0,0,0,0,0
         )
     end

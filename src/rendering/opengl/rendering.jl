@@ -221,14 +221,19 @@ function drawWeather(game::GameState)
     glUniform1ui(game.im.w.ulocframe,game.frame)
     glUniform1ui(game.im.w.ulocframe0,game.im.w.frame0)
     glUniform1f(game.im.w.ulocspeed,game.im.w.speed)
-    glUniform2i(game.im.w.ulocoffset,Int32(0),Int32(0))
+    glUniform2i(game.im.w.ulocoffset,
+        -Int32(16*(game.ctrl.pos2.x+16*game.ctrl.pos2.cx))-game.im.w.offset[1],
+        # Int32(game.frame),
+        Int32(game.ctrl.pos1.y+16*game.ctrl.pos1.cy))
+
+    println(Int32(16*(game.ctrl.pos2.x+16*game.ctrl.pos2.cx))+16-game.im.w.offset[1])
     
     bindATexture(game,:rain); checkError("W.1")
 
     glBindVertexArray(game.im.w.vao)
     glBindBuffer(GL_ARRAY_BUFFER,game.im.w.vbo)
 
-    glDrawArraysInstanced(GL_TRIANGLES,0,6,64)
+    glDrawArraysInstanced(GL_TRIANGLES,0,6,32)
 
     checkError("W")
 

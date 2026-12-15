@@ -30,11 +30,11 @@ void main() {
     float time = 1.0-m(speed*f*(1.0/lifetime));
     float i = float(time < 0.3) + float(time < 0.2) + float(time < 0.1);
     
-    float x0 = 256.0*hash(float(100*iter+gl_InstanceID))-128.0;
+    float x0 = 256.0*hash(float(256*iter+gl_InstanceID))-128.0 + float(offset.x);
     float y0 = 192.0*hash(x0)-96.0;
 
-    float x = x0 +     128.0*max(time-0.3,0.0);
-    float y = y0 + 2.0*128.0*max(time-0.3,0.0);
+    float x = x0 +     128.0*max(time-0.3,0.0); x = mod(x+128.0,256.0)-128.0; 
+    float y = y0 + 2.0*128.0*max(time-0.3,0.0); // + offset.y;
 
     texCoord = vec3(texcoord,i);
     gl_Position = vec4((position.x+x)/120.0, (position.y+y)/80.0, 0.0, 1.0);

@@ -2,9 +2,9 @@
 function setupChunks(game::GameState)
     r = 2*game.im.c.r1+1
 
-    game.im.c.ulocp1 = glGetUniformLocation(game.im.programs[1],"projection1")
-    game.im.c.ulocp2 = glGetUniformLocation(game.im.programs[1],"projection2")
-    game.im.c.ulocframe = glGetUniformLocation(game.im.programs[1],"frame")
+    game.im.c.ulocp1 = glGetUniformLocation(game.im.programs[:chunks],"projection1")
+    game.im.c.ulocp2 = glGetUniformLocation(game.im.programs[:chunks],"projection2")
+    game.im.c.ulocframe = glGetUniformLocation(game.im.programs[:chunks],"frame")
     
     glBindVertexArray(game.im.c.vao)
     glBindBuffer(GL_ARRAY_BUFFER,game.im.c.vbo)
@@ -31,11 +31,11 @@ function setupChunks(game::GameState)
     glBindBuffer(GL_TEXTURE_BUFFER,0)
     glBindTexture(GL_TEXTURE_BUFFER,0)
 
-    glUseProgram(game.im.programs[1])
-    glUniform1i(glGetUniformLocation(game.im.programs[1],"r"),r)
-    glUniform1i(glGetUniformLocation(game.im.programs[1],"tex"),0)
-    glUniform1i(glGetUniformLocation(game.im.programs[1],"idxs"),1)
-    glUniform1i(glGetUniformLocation(game.im.programs[1],"animdata"),2)
+    glUseProgram(game.im.programs[:chunks])
+    glUniform1i(glGetUniformLocation(game.im.programs[:chunks],"r"),r)
+    glUniform1i(glGetUniformLocation(game.im.programs[:chunks],"tex"),0)
+    glUniform1i(glGetUniformLocation(game.im.programs[:chunks],"idxs"),1)
+    glUniform1i(glGetUniformLocation(game.im.programs[:chunks],"animdata"),2)
 
     glUniformMatrix4fv(game.im.c.ulocp1,1,true,pointer(game.im.c.projection1))
     glUniformMatrix4fv(game.im.c.ulocp2,1,true,pointer(game.im.c.projection2))

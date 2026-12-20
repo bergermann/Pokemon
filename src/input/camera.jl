@@ -26,12 +26,12 @@ function moveScreen!(game::GameState,dir::Direction,n::Int)
         game.im.c.projection1[1,4] += Float32(n/16)
         moveSprites!(game,:npcs_all,dirs[DIR_RIGHT],n)
         moveSprites!(game,:objects,dirs[DIR_RIGHT],n)
-        game.im.w.offset[1] -= n
+        game.im.w.offset[1] += n
     elseif dir == DIR_RIGHT
         game.im.c.projection1[1,4] -= Float32(n/16)
         moveSprites!(game,:npcs_all,dirs[DIR_LEFT],n)
         moveSprites!(game,:objects,dirs[DIR_LEFT],n)
-        game.im.w.offset[1] += n
+        game.im.w.offset[1] -= n
     end
 
     @. game.im.w.offset %= Int32(16) 

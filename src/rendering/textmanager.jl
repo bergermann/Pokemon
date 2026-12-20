@@ -40,8 +40,8 @@ function setupFonts(game::GameState)
 
     glBindTexture(GL_TEXTURE_2D,0); checkError("setup fonts")
 
-    game.im.text.ulocpos = glGetUniformLocation(game.im.programs[3],"pos")
-    game.im.text.uloccolors = glGetUniformLocation(game.im.programs[3],"colors")
+    game.im.text.ulocpos = glGetUniformLocation(game.im.programs[:text],"pos")
+    game.im.text.uloccolors = glGetUniformLocation(game.im.programs[:text],"colors")
 
     return
 end

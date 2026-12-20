@@ -45,9 +45,9 @@ function setupGame(pos::MPos,dir::Direction,renderdistance::Int=2,windowscale::I
     setupFonts(game)
     setupSprites(game)
 
-    game.im.l.uloccolorw = glGetUniformLocation(game.im.programs[15],pointer("colorw"))
-    game.im.l.uloccolors = glGetUniformLocation(game.im.programs[15],pointer("colors"))
-    game.im.l.ulocslider = glGetUniformLocation(game.im.programs[15],pointer("slider"))
+    game.im.l.uloccolorw = glGetUniformLocation(game.im.programs[:post],pointer("colorw"))
+    game.im.l.uloccolors = glGetUniformLocation(game.im.programs[:post],pointer("colors"))
+    game.im.l.ulocslider = glGetUniformLocation(game.im.programs[:post],pointer("slider"))
 
     loadSpriteSheet!(game,"cursors.png",:cursors,6,10,3; maxsprites=8)
 

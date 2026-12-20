@@ -1,6 +1,6 @@
 
 function setupSprites(game::GameState)
-    game.im.s.ulocsize = glGetUniformLocation(game.im.programs[4],"size")
+    game.im.s.ulocsize = glGetUniformLocation(game.im.programs[:sprites],"size")
 
     return
 end

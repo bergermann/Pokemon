@@ -7,33 +7,27 @@ const colors = [
 
 
 
-# colors = [
-#     [0x00,0x10,0x4b,0x99],  # night
-#     [0xbc,0xa3,0x80,0x40],  # evening
-#     [0x00,0x10,0x4b,0x40],  # rain
-# ]
-
 function setupWeather(game::GameState)
     game.im.w.frame0 = UInt32(0)
     game.im.w.speed = 1.0
 
-    game.im.w.ulocframe = glGetUniformLocation(game.im.programs[6],"frame")
-    game.im.w.ulocframe0 = glGetUniformLocation(game.im.programs[6],"frame0")
-    game.im.w.ulocspeed = glGetUniformLocation(game.im.programs[6],"speed")
-    game.im.w.ulocoffset = glGetUniformLocation(game.im.programs[6],"offset")
+    game.im.w.ulocframe = glGetUniformLocation(game.im.programs[:rain],"frame")
+    game.im.w.ulocframe0 = glGetUniformLocation(game.im.programs[:rain],"frame0")
+    game.im.w.ulocspeed = glGetUniformLocation(game.im.programs[:rain],"speed")
+    game.im.w.ulocoffset = glGetUniformLocation(game.im.programs[:rain],"offset")
     
     loadArrayTexture!(game,"weather",["rain.png"],:rain,16,32)
     
     w, h = 16, 32
     
     buffer = Float32[
-        -w/2, -h/2,  0.0, 1.0,
-        -w/2,  h/2,  0.0, 0.0,
-         w/2,  h/2,  1.0, 0.0,
+         1.,  1.,  0., 1.,
+         1., -1.,  0., 0.,
+        -1., -1.,  1., 0.,
 
-        -w/2, -h/2,  0.0, 1.0,
-         w/2,  h/2,  1.0, 0.0,
-         w/2, -h/2,  1.0, 1.0,
+         1.,  1.,  0., 1.,
+        -1., -1.,  1., 0.,
+        -1.,  1.,  1., 1.,
     ]
 
     glBindVertexArray(game.im.w.vao)

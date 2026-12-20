@@ -58,8 +58,8 @@ function setupFrames(game::GameState)
     glBindBuffer(GL_ARRAY_BUFFER,0)
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER,0)
 
-    game.im.f.ulocpos = glGetUniformLocation(game.im.programs[2],"pos")
-    game.im.f.ulocsize = glGetUniformLocation(game.im.programs[2],"size")
+    game.im.f.ulocpos = glGetUniformLocation(game.im.programs[:frames],"pos")
+    game.im.f.ulocsize = glGetUniformLocation(game.im.programs[:frames],"size")
 
     loadTexture!(game,"frames/$(game.im.f.frameid).png",:frame)
 

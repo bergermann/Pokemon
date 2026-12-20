@@ -1,9 +1,9 @@
 
 
 function setupBackgrounds(game::GameState)
-    game.im.b.ulocpos = glGetUniformLocation(game.im.programs[5],"pos")
-    game.im.b.ulocscale = glGetUniformLocation(game.im.programs[5],"scale")
-    game.im.b.uloccolor = glGetUniformLocation(game.im.programs[5],"color")
+    game.im.b.ulocpos = glGetUniformLocation(game.im.programs[:backgrounds],"pos")
+    game.im.b.ulocscale = glGetUniformLocation(game.im.programs[:backgrounds],"scale")
+    game.im.b.uloccolor = glGetUniformLocation(game.im.programs[:backgrounds],"color")
 
     checkError("bg setup")
 

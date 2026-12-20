@@ -78,7 +78,7 @@ function main(; pos::MPos=MPos(5,5,1,1),dir::Direction=DIR_DOWN,
     
     global game, inputs = init(pos,dir,renderdistance,windowscale)
 
-    game.im.l.colorw = colors[3]
+    # game.im.l.colorw = colors[3]
     game.im.l.colors = [1.0,1.0,1.0,1.0]
 
     setInventoryTest!(game.p.inventory)
@@ -97,6 +97,8 @@ function main(; pos::MPos=MPos(5,5,1,1),dir::Direction=DIR_DOWN,
 
     # initBattleTrainer!(game)
     # levelup!(game.battle.state.trainer1.pokemon[1],10,game)
+
+    game.im.w.weather = W_RAIN
     
     try
         render(game)

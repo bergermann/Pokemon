@@ -1,6 +1,6 @@
 
 function drawBackgrounds(game::GameState)
-    glUseProgram(game.im.programs[5]); checkError("B.0")
+    glUseProgram(game.im.programs[:backgrounds]); checkError("B.0")
     
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
     glFramebufferTexture(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0)
@@ -38,7 +38,7 @@ end
 function drawMap(game::GameState)
     r2 = (2*game.im.c.r1+1)^2
 
-    glUseProgram(game.im.programs[1]); checkError("C.0")
+    glUseProgram(game.im.programs[:chunks]); checkError("C.0")
 
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
     glFramebufferTexture(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0)
@@ -82,7 +82,7 @@ end
 
 
 function drawSprites(game::GameState)
-    glUseProgram(game.im.programs[4]); checkError("S.0")
+    glUseProgram(game.im.programs[:sprites]); checkError("S.0")
 
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
     glFramebufferTexture(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0)
@@ -123,7 +123,7 @@ end
 
 
 function drawFrames(game::GameState)
-    glUseProgram(game.im.programs[2]); checkError("F.1")
+    glUseProgram(game.im.programs[:frames]); checkError("F.1")
 
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
     glFramebufferTexture(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0)
@@ -156,7 +156,7 @@ end
 
 
 function drawTexts(game::GameState)
-    glUseProgram(game.im.programs[3]); checkError("T.0")
+    glUseProgram(game.im.programs[:text]); checkError("T.0")
 
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
 
@@ -187,9 +187,86 @@ end
 
 
 
+function drawWeather(game::GameState)
+    if !game.overworld || game.im.w.weather == W_NORMAL; return; end
+
+    if game.im.w.weather == W_SUNNY; drawSunny(game)
+    elseif game.im.w.weather == W_RAIN; drawRain(game)
+    elseif game.im.w.weather == W_SAND; drawSand(game)
+    elseif game.im.w.weather == W_HAIL; drawHail(game)
+    elseif game.im.w.weather == W_SNOW; drawSnow(game)
+    elseif game.im.w.weather == W_FOG; drawFog(game)
+    end
+end
+
+function drawRain(game::GameState)
+    o = game.im.w.offset
+    ox = Int32(16*(game.ctrl.pos2.x+16*game.ctrl.pos2.cx)+sign(o[1])*(16-abs(o[1])))
+    oy = Int32(16*(game.ctrl.pos2.y+16*game.ctrl.pos2.cy)+sign(o[2])*(16-abs(o[2])))
+
+    glUseProgram(game.im.programs[:rain])
+    
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
+    glFramebufferTextureLayer(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0,4)
+
+    glUniform1ui(game.im.w.ulocframe,game.frame)
+    glUniform1ui(game.im.w.ulocframe0,game.im.w.frame0)
+    glUniform1f(game.im.w.ulocspeed,game.im.w.speed)
+    glUniform2i(game.im.w.ulocoffset,-ox,-oy)
+    
+    bindATexture(game,:rain); checkError("W.1")
+
+    glBindVertexArray(game.im.w.vao)
+    glBindBuffer(GL_ARRAY_BUFFER,game.im.w.vbo)
+
+    glDrawArraysInstanced(GL_TRIANGLES,0,6,32)
+
+    checkError("W")
+
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,0)
+
+    glBindTexture(GL_TEXTURE_2D,0)
+    glBindVertexArray(0)
+    glBindBuffer(GL_ARRAY_BUFFER,0)
+
+    return
+end
+
+function drawSnow(game::GameState)
+    o = game.im.w.offset
+    ox = Int32(16*(game.ctrl.pos2.x+16*game.ctrl.pos2.cx)+sign(o[1])*(16-abs(o[1])))
+    oy = Int32(16*(game.ctrl.pos2.y+16*game.ctrl.pos2.cy)+sign(o[2])*(16-abs(o[2])))
+
+    glUseProgram(game.im.programs[:snow])
+    
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
+    glFramebufferTextureLayer(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0,4)
+
+    glUniform1ui(game.im.w.ulocframe,game.frame)
+    glUniform1ui(game.im.w.ulocframe0,game.im.w.frame0)
+    glUniform1f(game.im.w.ulocspeed,game.im.w.speed)
+    glUniform2i(game.im.w.ulocoffset,-ox,-oy)
+
+    glBindVertexArray(game.im.w.vao)
+    glBindBuffer(GL_ARRAY_BUFFER,game.im.w.vbo)
+
+    glDrawArraysInstanced(GL_TRIANGLES,0,6,512)
+
+    checkError("W")
+
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,0)
+
+    glBindVertexArray(0)
+    glBindBuffer(GL_ARRAY_BUFFER,0)
+
+    return
+end
+
+
+
 function drawPostProcess(game::GameState)
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER,0)
-    glUseProgram(game.im.programs[15])
+    glUseProgram(game.im.programs[:post])
 
     glUniform4f(game.im.l.uloccolorw,game.im.l.colorw[1],game.im.l.colorw[2],
         game.im.l.colorw[3],game.im.l.colorw[4]) #; checkError("PP.1.1")
@@ -206,42 +283,6 @@ function drawPostProcess(game::GameState)
     glDrawArrays(GL_TRIANGLES,0,6)
     
     checkError("PP")
-
-    return
-end
-
-
-
-function drawWeather(game::GameState)
-    glUseProgram(game.im.programs[6])
-    
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,game.im.l.fbo)
-    glFramebufferTextureLayer(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,game.im.l.tex,0,4)
-
-    glUniform1ui(game.im.w.ulocframe,game.frame)
-    glUniform1ui(game.im.w.ulocframe0,game.im.w.frame0)
-    glUniform1f(game.im.w.ulocspeed,game.im.w.speed)
-    glUniform2i(game.im.w.ulocoffset,
-        -Int32(16*(game.ctrl.pos2.x+16*game.ctrl.pos2.cx))-game.im.w.offset[1],
-        # Int32(game.frame),
-        Int32(game.ctrl.pos1.y+16*game.ctrl.pos1.cy))
-
-    println(Int32(16*(game.ctrl.pos2.x+16*game.ctrl.pos2.cx))+16-game.im.w.offset[1])
-    
-    bindATexture(game,:rain); checkError("W.1")
-
-    glBindVertexArray(game.im.w.vao)
-    glBindBuffer(GL_ARRAY_BUFFER,game.im.w.vbo)
-
-    glDrawArraysInstanced(GL_TRIANGLES,0,6,32)
-
-    checkError("W")
-
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,0)
-
-    glBindTexture(GL_TEXTURE_2D,0)
-    glBindVertexArray(0)
-    glBindBuffer(GL_ARRAY_BUFFER,0)
 
     return
 end

@@ -18,7 +18,7 @@ mutable struct Im
     bbsize::NamedTuple{(:h,:w),Tuple{Int32,Int32}}
     screenprojection::Mat4{Float32}
 
-    programs::Vector{UInt32}
+    programs::Dict{Symbol,UInt32}
 
     l::Layers
 
@@ -40,24 +40,34 @@ mutable struct Im
         # projection *= scale(Float32,240,160,1)
         # projection *= scale(Float32,2/240,2/160,1)
     
-        programs = zeros(UInt32,16)
+        programs = Dict{Symbol,UInt32}()
     
-        programs[1] = getProgram("map.vert","map.geom","basic array.frag")
+        programs[:chunks] = getProgram("map.vert","map.geom","basic array.frag")
         checkError("program creation chunks")
-        programs[2] = getProgram("frames.vert","basic.frag")
+
+        programs[:frames] = getProgram("frames.vert","basic.frag")
         checkError("program creation frames")
-        programs[3] = getProgram("text.vert","text.frag")
+
+        programs[:text] = getProgram("text.vert","text.frag")
         checkError("program creation text")
-        programs[4] = getProgram("sprites.vert","sprites.geom","basic array.frag")
+
+        programs[:sprites] = getProgram("sprites.vert","sprites.geom","basic array.frag")
         checkError("program creation sprites")
-        programs[5] = getProgram("background.vert","background.frag")
-        checkError("program creation background")
-        programs[6] = getProgram("rain.vert","basic array.frag")
+
+        programs[:backgrounds] = getProgram("background.vert","background.frag")
+        checkError("program creation backgrounds")
+
+        programs[:rain] = getProgram("rain.vert","basic array.frag")
         checkError("program creation rain")
-        programs[15] = getProgram("basic.vert","postprocess.frag")
+        
+        programs[:snow] = getProgram("snow.vert","unicolor.frag")
+        checkError("program creation snow")
+
+        programs[:post] = getProgram("basic.vert","postprocess.frag")
         checkError("program creation postprocess")
-        programs[16] = getProgram("basic.vert","basic.frag")
-        checkError("program creation basic")
+
+        # programs[16] = getProgram("basic.vert","basic.frag")
+        # checkError("program creation basic")
         
         backbuffersize = (h=Int32(160),w=Int32(240))
     

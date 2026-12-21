@@ -336,7 +336,7 @@ function loadTeleports!(game::GameState,cx::Integer,cy::Integer)
             end
 
             push!(game.m.teleports,Teleport(id,
-                MPos(tp[5],tp[6],tp[8],tp[7]),
+                MPos(tp[6],tp[5],tp[8],tp[7]),
                 DIR_NULL,
                 MPos(tp[2],tp[1],cx,cy),tp[3],
                 tp[4],l==2,tp[9]))

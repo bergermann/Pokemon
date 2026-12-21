@@ -5,8 +5,8 @@
 # const trans4 = trans(Float32,-1/240,0,0)
 
 function setProjection!(game::GameState)
-    game.im.c.projection1[1,4] = -game.ctrl.pos1[2]
-    game.im.c.projection1[2,4] = -game.ctrl.pos1[1]
+    game.im.c.projection1[1,4] = -game.ctrl.pos1.x
+    game.im.c.projection1[2,4] = -game.ctrl.pos1.y
 
     return
 end
@@ -77,12 +77,12 @@ end
 function shiftx!(m::AbstractMatrix,rev::Bool=false)
     if rev
         c = copy(m[:,end])
-        m[:,2:end] = m[:,1:end-1]
-        m[:,1] = c
+        @views m[:,2:end] = m[:,1:end-1]
+        @views m[:,1] = c
     else
         c = copy(m[:,1])
-        m[:,1:end-1] = m[:,2:end]
-        m[:,end] = c
+        @views m[:,1:end-1] = m[:,2:end]
+        @views m[:,end] = c
     end
 
     return
@@ -91,12 +91,12 @@ end
 function shifty!(m::AbstractMatrix,rev::Bool=false)
     if rev
         c = copy(m[1,:])
-        m[1:end-1,:] = m[2:end,:]
-        m[end,:] = c
+        @views m[1:end-1,:] = m[2:end,:]
+        @views m[end,:] = c
     else
         c = copy(m[end,:])
-        m[2:end,:] = m[1:end-1,:]
-        m[1,:] = c
+        @views m[2:end,:] = m[1:end-1,:]
+        @views m[1,:] = c
     end
 
     return

@@ -5,7 +5,7 @@ module Pokemon
 using ModernGL, GLFW
 
 # using TickTock
-using StatsBase, Images, Serialization, DelimitedFiles
+using StatsBase, Images, Serialization, DelimitedFiles, FileIO
 
 
 
@@ -98,7 +98,7 @@ function main(; pos::MPos=MPos(5,5,1,1),dir::Direction=DIR_DOWN,
     # initBattleTrainer!(game)
     # levelup!(game.battle.state.trainer1.pokemon[1],10,game)
 
-    game.im.w.weather = W_RAIN
+    # game.im.w.weather = W_RAIN
     
     try
         render(game)

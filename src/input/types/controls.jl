@@ -171,6 +171,18 @@ mutable struct MenuBattle
     end
 end
 
+mutable struct MenuPC
+    box::Int
+    cursor::Int
+    selected::Int
+    team::Bool
+    item::Bool 
+
+    function MenuPC()
+        new(1,0,0,false,false)
+    end
+end
+
 mutable struct Menu
     main::Bool
     select::Int
@@ -190,6 +202,8 @@ mutable struct Menu
     menusave::MenuSave
     optn::Bool
     menuoptn::MenuOpt
+    pc::Bool
+    menupc::MenuPC
 
     function Menu()
         new(

@@ -10,6 +10,13 @@ function genWindow(scale=1;)
 
     GLFW.MakeContextCurrent(window)
 
+    icons = [
+        reinterpret(NTuple{4, UInt8},load("textures/icon_small.png")),
+        reinterpret(NTuple{4, UInt8},load("textures/icon_large.png"))
+    ]
+
+    GLFW.SetWindowIcon(window,icons)
+
     println("OpenGL version:\n",unsafe_string(glGetString(GL_VERSION)),"\n")
 
     glEnable(GL_BLEND)

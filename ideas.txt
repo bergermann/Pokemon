@@ -6,6 +6,7 @@ lapras counter
 
 
 to do:
+swap Images for FileIO
 double check pointer() usage everywhere
 trainer pass
 map/pokenav
@@ -30,7 +31,8 @@ ledge jumping
 fishing
 VMs
 reflections
-weather
+more weather effects
+weather manager 
 
 optimize teleports?
 rework scene transition

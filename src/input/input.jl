@@ -8,5 +8,6 @@ include("menu.jl")
 include("dex.jl")
 include("pkmn.jl")
 include("bags.jl")
+include("pc.jl")
 include("battle.jl")
 

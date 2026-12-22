@@ -224,7 +224,9 @@ mutable struct Menu
             false,
             MenuSave(),
             false,
-            MenuOpt()
+            MenuOpt(),
+            false,
+            MenuPC()
         )
     end
 end

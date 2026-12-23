@@ -13,6 +13,14 @@ const pcslots = Base.ImmutableDict([i => Symbol(:slot,i) for i in 1:65]...)
 # end
 
 function statePCOpen!(game::GameState,args::Tuple{})
+    game.ctrl.input.move = false
+    game.ctrl.input.map = false
+    
+    game.ctrl.input.menu.menupc.slot = 0
+    game.ctrl.input.menu.menupc.selected = 0
+    game.ctrl.input.menu.menupc.team = false
+    game.ctrl.input.menu.menupc.item = false
+    
     stateCloseMap!(game)
 
     loadStrings!(game,
@@ -34,11 +42,11 @@ function statePCOpen!(game::GameState,args::Tuple{})
 
     # s = getSelectedItem(game,m)
 
-    createSprite!(game,:bg1,:pcbgs,1,1,40,      20,0,1; active=true)
-    createSprite!(game,:bg2,:pcbgs,1,1,40+156+4,20,0,1; active=true)
+    createSprite!(game,:bg1,:pcbgs,1,1,40,20,0,1; active=true)
+    createSprite!(game,:bg2,:pcbgs,1,1,40,20,0,1; active=false)
 
-    createSprite!(game,:label1,:pclabels,1,1,40,      -52,0,1; active=true)
-    createSprite!(game,:label2,:pclabels,1,1,40+156+4,-52,0,1; active=true)
+    createSprite!(game,:label1,:pclabels,1,1,40,-52,0,1; active=true)
+    createSprite!(game,:label2,:pclabels,1,1,40,-52,0,1; active=true)
 
     createSprite!(game,:hand,:pchand,    1,1,40,  -68,0,3; active=true)
     createSprite!(game,:shadow,:pcshadow,1,1,40,-52+4,0,2; active=false)
@@ -46,7 +54,7 @@ function statePCOpen!(game::GameState,args::Tuple{})
     createSprite!(game,:arrow1,:pcarrow,1,1,-32,-52,0,1; active=true)
     createSprite!(game,:arrow2,:pcarrow,1,1,112,-52,0,1; active=true,wreverse=true)
 
-    createSprite!(game,:slot1,:pcslot,1,1,0,0,0,1; active=true)
+    createSprite!(game,:slot1,:pcslot,1,1,0,0,0,1; active=false)
 
     for i in 2:1
         createSprite!(game,pcslots[i],:pcslot,1,1,0,0,0,1; active=true)
@@ -65,7 +73,7 @@ function statePCOpen!(game::GameState,args::Tuple{})
     createCC!(game,:teamdown, animTeamDown!, (); n=1)
     createCC!(game,:teamup,   animTeamUp!,   (); n=1)
 
-    createCallback!(game,:arrows,true,animArrowsPC!,())
+    createCallback!(game,:bg,true,animBackgroundPC!,(game.frame,))
 
     return
 end
@@ -87,7 +95,7 @@ function statePCClose!(game::GameState,args::Tuple{})
     killCC!(game,:teamdown)
     killCC!(game,:teamup)
 
-    killCallback!(game,:arrows)
+    killCallback!(game,:bg)
     
     deleteSpriteSheets!(game,:pcbgs,:pclabels,:pchand,:pcshadow,:pcarrow,:pcslot)
     deleteBackgrounds!(game,:bg,:data,:team,:teaml)

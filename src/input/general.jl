@@ -30,7 +30,9 @@ function inputManager!(game::GameState,inputs::Inputs)
         elseif game.ctrl.input.menu.save
             
         elseif game.ctrl.input.menu.optn
-            
+
+        elseif game.ctrl.input.menu.pc
+            inputPC!(game,inputs)
         elseif game.battle.active
             inputBattle!(game,inputs)
         end

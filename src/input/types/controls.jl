@@ -173,7 +173,7 @@ end
 
 mutable struct MenuPC
     box::Int
-    cursor::Int
+    slot::Int
     selected::Int
     team::Bool
     item::Bool 

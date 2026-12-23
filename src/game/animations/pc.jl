@@ -1,5 +1,41 @@
 
-function animBoxSwitch!(game::GameState,args::Tuple{})
+function animBoxSwitch!(game::GameState,(dir,)::Tuple{Int})
+    moveSpritesX!(game,:pcbgs,   -dir*5)
+    moveSpritesX!(game,:pclabels,-dir*5)
+    
+    if game.n[:boxswitch].c == 1
+        game.ctrl.input.menu.menupc.box = (game.ctrl.input.menu.menupc.box+dir+15)%16+1
+
+        deactivateSprite!(game,:arrow1); deactivateSprite!(game,:arrow2)
+
+        activateSprite!(game,:bg2); moveSpriteX!(game,:bg2,dir*160)
+        activateSprite!(game,:label2); moveSpriteX!(game,:label2,dir*160)
+        setSpriteIdx!(game,:label2,game.ctrl.input.menu.menupc.box)
+        setSpriteIdx!(game,:bg2,game.ctrl.input.menu.menupc.box)
+    elseif game.n[:boxswitch].c == 32
+        game.callbacks[:bg].args = (game.frame,)
+        activateSprite!(game,:arrow1); activateSprite!(game,:arrow2)
+        
+        setSpriteIdx!(game,:bg1,game.ctrl.input.menu.menupc.box)
+        moveSpriteX!(game,:bg1,40,true)
+        deactivateSprite!(game,:bg2); moveSpriteX!(game,:bg2,40,true)
+        
+        setSpriteIdx!(game,:label1,game.ctrl.input.menu.menupc.box)
+        moveSpriteX!(game,:label1,40,true)
+        deactivateSprite!(game,:label2); moveSpriteX!(game,:label2,40,true)
+
+        game.callbacks[:boxswitch].active = false
+        game.n[:boxswitch].c = 1
+
+        unlockInput!(game)
+
+        println(game.ctrl.input.menu.menupc.box)
+
+        return
+    end
+
+    game.n[:boxswitch].c += 1
+
     return
 end
 
@@ -19,11 +55,16 @@ function animTeamUp!(game::GameState,args::Tuple{})
     return
 end
 
-function animBackgroundPC!(game::GameState,(f0)::Tuple{UInt32})
-    game.im.b.backgrounds[:bg].pos.x = -Float32((game.frame+0x01 >> 1)%0x10)
-    game.im.b.backgrounds[:bg].pos.y = -Float32((game.frame      >> 1)%0x10)
+function animBackgroundPC!(game::GameState,(f0,)::Tuple{UInt32})
+    game.im.b.backgrounds[:bg].pos.x = Float32(-120-(game.frame+0x01 >> 0x01)%0x10)
+    game.im.b.backgrounds[:bg].pos.y = Float32( -96+(game.frame      >> 0x01)%0x10)
 
-    moveSpriteY!
+    a = game.ctrl.input.menu.menupc.slot == 0
+    moveSpriteX!(game,:arrow1,-28-a*div(game.frame-f0,0x05)%0x05,true)
+    moveSpriteX!(game,:arrow2,108+a*div(game.frame-f0,0x05)%0x05,true)
+
+    b = game.ctrl.input.menu.menupc.selected == 0
+    setSpriteFrame!(game,:hand,b*iseven(div(game.frame-f0,0x20))+1)
 
     return
 end

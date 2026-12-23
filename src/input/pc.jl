@@ -7,10 +7,10 @@ function inputPC!(game::GameState,inputs::Inputs)
             return
         end
 
-        if m.cursor == -1
+        if m.slot == -1
             lockInput!(game)
             activateCallback!(game,:teamdown); return
-        elseif m.cursor == 0
+        elseif m.slot == 0
             return
         end
 
@@ -52,24 +52,15 @@ function inputPC!(game::GameState,inputs::Inputs)
             return
         end
 
-        if m.cursor == -1
-            m.cursor = 0
-            moveSprite!(game,:cursor,0,0,true)
-        elseif m.cursor == 0
-            m.cursor = 3
-            moveSprite!(game,:cursor,0,0,true)
-        elseif m.cursor > 24
-            m.cursor -= 24
-            moveSprite!(game,:cursor,0,0,true)
+        if m.slot == -1
+            m.slot = 0
+        elseif m.slot == 0
+            m.slot = 3
+        elseif m.slot > 24
+            m.slot -= 24
         else
-            m.cursor += 6
-            moveSprite!(game,:cursor,0,0,true)
+            m.slot += 6
         end
-
-        p = 0
-
-        setText!(game,:name,)
-        setSpriteIdx!(game,:pkmn,)
     elseif inputs.up.press
         if m.team
 
@@ -77,24 +68,15 @@ function inputPC!(game::GameState,inputs::Inputs)
             return
         end
 
-        if m.cursor == -1
-            m.cursor = 25
-            moveSprite!(game,:cursor,0,0,true)
-        elseif m.cursor == 0
-            m.cursor = -1
-            moveSprite!(game,:cursor,0,0,true)
-        elseif m.cursor < 7
-            m.cursor = 0
-            moveSprite!(game,:cursor,0,0,true)
+        if m.slot == -1
+            m.slot = 25
+        elseif m.slot == 0
+            m.slot = -1
+        elseif m.slot < 7
+            m.slot = 0
         else
-            m.cursor -= 6
-            moveSprite!(game,:cursor,0,0,true)
+            m.slot -= 6
         end
-
-        p = 0
-
-        setText!(game,:name,)
-        setSpriteIdx!(game,:pkmn,)
     elseif inputs.left.press
         if m.team
 
@@ -102,26 +84,19 @@ function inputPC!(game::GameState,inputs::Inputs)
             return
         end
 
-        if m.cursor == -1
+        if m.slot == -1
             return
-        elseif m.cursor == 0
+        elseif m.slot == 0
             lockInput!(game)
             activateCallback!(game,:boxswitch)
             game.callbacks[:boxswitch].args = (-1,)
 
             return
-        elseif m.cursor%6 == 1
-            m.cursor += 5
-            moveSprite!(game,:cursor,0,0,true)
-        elseif m.cursor%6 == 0
-            m.cursor += 5
-            moveSprite!(game,:cursor,0,0,true)
-        end
-
-        p = 0
-
-        setText!(game,:name,)
-        setSpriteIdx!(game,:pkmn,)        
+        elseif m.slot%6 == 1
+            m.slot += 5
+        elseif m.slot%6 == 0
+            m.slot += 5
+        end     
     elseif inputs.right.press
         if m.team
 
@@ -129,27 +104,27 @@ function inputPC!(game::GameState,inputs::Inputs)
             return
         end
 
-        if m.cursor == -1
+        if m.slot == -1
             return
-        elseif m.cursor == 0
+        elseif m.slot == 0
             lockInput!(game)
             activateCallback!(game,:boxswitch)
-            game.callbacks[:boxswitch].args = (-1,)
+            game.callbacks[:boxswitch].args = (+1,)
 
             return
-        elseif m.cursor%6 == 1
-            m.cursor += 5
-            moveSprite!(game,:cursor,0,0,true)
-        elseif m.cursor%6 == 0
-            m.cursor += 5
-            moveSprite!(game,:cursor,0,0,true)
+        elseif m.slot%6 == 1
+            m.slot += 5
+        elseif m.slot%6 == 0
+            m.slot += 5
         end
-
-        p = 0
-
-        setText!(game,:name,)
-        setSpriteIdx!(game,:pkmn,)
     end
+    
+    # p = 0
+
+    # setText!(game,:name,)
+    # setSpriteIdx!(game,:pkmn,)
+    
+    # moveSprite!(game,:hand,0,0,true)
 
     return
 end

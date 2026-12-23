@@ -28,8 +28,8 @@ function inputDexScroll!(game::GameState,inputs::Inputs)
             game.ctrl.input.menu.menudex.select = 1
             s = game.ctrl.input.menu.menudex.select
 
-            moveSpritesH!(game,:dexball,16*(649-1))
-            moveSpriteH!(game,:slider,-60,true)
+            moveSpritesY!(game,:dexball,16*(649-1))
+            moveSpriteY!(game,:slider,-60,true)
             rotateSprite!(game,:wheel,0.,true)
             moveTextH!(game,:numbers,-7,true)
             moveTextH!(game,  :names,-7,true)
@@ -48,8 +48,8 @@ function inputDexScroll!(game::GameState,inputs::Inputs)
             game.ctrl.input.menu.menudex.select = 649
             s = game.ctrl.input.menu.menudex.select
             
-            moveSpritesH!(game,:dexball,-16*(649-1))
-            moveSpriteH!(game,:slider,-60+120,true)
+            moveSpritesY!(game,:dexball,-16*(649-1))
+            moveSpriteY!(game,:slider,-60+120,true)
             rotateSprite!(game,:wheel,22.5*(649-1),true)
             moveTextH!(game,:numbers,-7-648*16,true)
             moveTextH!(game,  :names,-7-648*16,true)

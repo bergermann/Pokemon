@@ -99,6 +99,11 @@ function main(; pos::MPos=MPos(5,5,1,1),dir::Direction=DIR_DOWN,
     # levelup!(game.battle.state.trainer1.pokemon[1],10,game)
 
     # game.im.w.weather = W_RAIN
+
+    lockInput!(game)
+    
+    createCC!(game,:scenet,sceneTransition!,
+        (16,8,F(statePCOpen!),F(statePCCtrls!)); active=true,n=1)
     
     try
         render(game)

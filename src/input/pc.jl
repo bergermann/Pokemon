@@ -9,7 +9,7 @@ function inputPC!(game::GameState,inputs::Inputs)
 
         if m.cursor == -1
             lockInput!(game)
-            activateCallback!(game,:dropdown); return
+            activateCallback!(game,:teamdown); return
         elseif m.cursor == 0
             return
         end
@@ -29,7 +29,7 @@ function inputPC!(game::GameState,inputs::Inputs)
         if m.team && m.selected == 0
             lockInput!(game)
             
-            activateCallback!(game,:dropup); return
+            activateCallback!(game,:teamup); return
         end
 
         if m.selected == 0

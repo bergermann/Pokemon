@@ -9,8 +9,8 @@ end
 
 function setXPBar!(game::GameState,spriteid::Symbol,value::Float64,wmax::Int,w0::Int)
     value = floor(Int,value*wmax)
-    moveSpriteW!(game,spriteid,w0+div(value,2)+isodd(value),true)
-    scaleSpriteW!(game,spriteid,Float64(value),true)
+    moveSpriteX!(game,spriteid,w0+div(value,2)+isodd(value),true)
+    scaleSpriteX!(game,spriteid,Float64(value),true)
 
     return
 end

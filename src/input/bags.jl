@@ -57,7 +57,7 @@ function inputBags!(game::GameState,inputs::Inputs,m::MenuBags)
             end
         end
 
-        moveSpriteH!(game,:cursor,-71+16*m.cursor[m.bag],true)
+        moveSpriteY!(game,:cursor,-71+16*m.cursor[m.bag],true)
 
         moveText!(game,:items,0,-63+16*(m.cursor[m.bag]-m.select[m.bag]),true)
         moveText!(game,:amounts,90,-63+16*(m.cursor[m.bag]-m.select[m.bag]),true)
@@ -78,7 +78,7 @@ function inputBags!(game::GameState,inputs::Inputs,m::MenuBags)
             end
         end
 
-        moveSpriteH!(game,:cursor,-71+16*m.cursor[m.bag],true)
+        moveSpriteY!(game,:cursor,-71+16*m.cursor[m.bag],true)
 
         moveText!(game,:items,0,-63+16*(m.cursor[m.bag]-m.select[m.bag]),true)
         moveText!(game,:amounts,90,-63+16*(m.cursor[m.bag]-m.select[m.bag]),true)

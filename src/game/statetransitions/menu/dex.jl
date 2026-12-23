@@ -123,8 +123,8 @@ function animDexWiggle!(game::GameState,args::Tuple{})
     s = (game.frame%32) >= 16
     offset = Int((game.frame%16) >> 1)
 
-    moveSpriteH!(game,:arrow1,-72-8*s-!s*offset+s*offset,true)
-    moveSpriteH!(game,:arrow2, 72+8*s+!s*offset-s*offset,true)
+    moveSpriteY!(game,:arrow1,-72-8*s-!s*offset+s*offset,true)
+    moveSpriteY!(game,:arrow2, 72+8*s+!s*offset-s*offset,true)
 
     game.im.s.sheets[:dexarrow].active[1,1] = game.ctrl.input.menu.menudex.select > 1
     game.im.s.sheets[:dexarrow].active[1,2] = game.ctrl.input.menu.menudex.select < 649
@@ -138,8 +138,8 @@ function animDexScroll!(game::GameState,args::Tuple{})
     s = game.ctrl.input.menu.menudex.select
     d = game.n[:scroll].c*game.ctrl.input.menu.menudex.speed/16
     
-    moveSpritesH!(game,:dexball,-game.ctrl.input.menu.menudex.speed)
-    moveSpritesH!(game,   :pkmn,-game.ctrl.input.menu.menudex.speed*4)
+    moveSpritesY!(game,:dexball,-game.ctrl.input.menu.menudex.speed)
+    moveSpritesY!(game,   :pkmn,-game.ctrl.input.menu.menudex.speed*4)
     moveTextH!(game,:numbers,-game.ctrl.input.menu.menudex.speed)
     moveTextH!(game,  :names,-game.ctrl.input.menu.menudex.speed)
         
@@ -151,10 +151,10 @@ function animDexScroll!(game::GameState,args::Tuple{})
 
         game.n[:scroll].c = 0
         
-        moveSpriteH!(game,:slider,
+        moveSpriteY!(game,:slider,
             -60+round(Int,120*(s-1)/(649-1)),true)
 
-        moveSpritesH!(game,:pkmn,64*sign(game.ctrl.input.menu.menudex.speed))
+        moveSpritesY!(game,:pkmn,64*sign(game.ctrl.input.menu.menudex.speed))
 
         for i in 1:5
             setSpriteIdx!(game,mdlabels[i],
@@ -248,7 +248,7 @@ function animDexInfo!(game::GameState,args::Tuple{})
     elseif game.n[:infot].c <= 24+1
         moveSprite!(game,:pinfo,-1,-1)
     elseif game.n[:infot].c <= 48+1
-        moveSpriteW!(game,:pinfo,-1)
+        moveSpriteX!(game,:pinfo,-1)
     elseif game.n[:infot].c <= 48+16+1
         game.im.b.backgrounds[:blck].color[4] = Float32(1.0-(game.n[:infot].c-(48+1))/16)
     else
@@ -339,7 +339,7 @@ function stateDexInfoClose!(game::GameState,args::Tuple{})
         setSpriteIdx!(game,mdlabels[i],idx)
     end
 
-    moveSpriteH!(game,:slider,-60+round(Int,120*(s-1)/649),true)
+    moveSpriteY!(game,:slider,-60+round(Int,120*(s-1)/649),true)
     rotateSprite!(game,:wheel,22.5*(s-1),true)
 
     activateSprite!(game,:slider)

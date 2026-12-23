@@ -1,5 +1,5 @@
 
-# const mbslots = Base.ImmutableDict([i => Symbol(:slot,i) for i in 1:5]...)
+const pcslots = Base.ImmutableDict([i => Symbol(:slot,i) for i in 1:65]...)
 
 
 
@@ -12,10 +12,8 @@
 #     end
 # end
 
-function stateBagsOpen!(game::GameState,args::Tuple{})
+function statePCOpen!(game::GameState,args::Tuple{})
     stateCloseMap!(game)
-
-    game.ctrl.input.menu.pc = true
 
     loadStrings!(game,
         "system_bag",
@@ -27,86 +25,79 @@ function stateBagsOpen!(game::GameState,args::Tuple{})
         "items/keys",
     )
 
-    loadSpriteSheets!(game,:arrows,:bags,:items,:markers)
+    loadSpriteSheets!(game,:pcbgs,:pclabels,:pchand,:pcshadow,:pcarrow,:pcslot)
 
-    createBackground!(game,:bg,   "backgrounds/pc/background.png",0,0,1; active=true)
-    createBackground!(game,:data, "backgrounds/pc/data.png",      0,0,2; active=true)
-    createBackground!(game,:team, "backgrounds/pc/team.png",      0,0,3; active=true)
-    createBackground!(game,:teaml,"backgrounds/pc/team_label.png",0,0,2; active=true)
+    createBackground!(game,:bg,   "backgrounds/pc/background.png",-120,-80,1; active=true)
+    createBackground!(game,:data, "backgrounds/pc/data.png",      -120,-78,2; active=true)
+    createBackground!(game,:team, "backgrounds/pc/team.png",      -38,-80-160,4; active=true)
+    createBackground!(game,:teaml,"backgrounds/pc/team_label.png",-38,-80,2; active=true)
 
-    s = getSelectedItem(game,m)
+    # s = getSelectedItem(game,m)
 
-    createSprite!(game,:marker,:markers,1,1,-84+8*m.bag,-51,0,3; active=true)
-    createSprite!(game,:bag,:bags,1,m.bag,-50,-14,1,5; active=true)
-    createSprite!(game,:left,:arrows,1,4,-90,-64,1,4; active=true)
-    createSprite!(game,:right,:arrows,1,2,-22,-64,1,4; active=true)
-    createSprite!(game,:ball,:arrows,1,5,-104,-64,1,3; active=true)
-    createSprite!(game,:up,:arrows,1,1,54,-66,1,3)
-    createSprite!(game,:down,:arrows,1,3,54,66,1,3)
-    createSprite!(game,:cursor,:cursors,1,1,-4,-71+16*m.cursor[m.bag],0,3; active=true)
-    createSprite!(game,:item,:items,itemIdx(s),1,-100,4,1,3; active=true)
+    createSprite!(game,:bg1,:pcbgs,1,1,40,      20,0,1; active=true)
+    createSprite!(game,:bg2,:pcbgs,1,1,40+156+4,20,0,1; active=true)
 
-    if m.select[m.bag]-m.cursor[m.bag] <= 0
-        deactivateSprite!(game,:up)
-    else
-        activateSprite!(game,:up)
+    createSprite!(game,:label1,:pclabels,1,1,40,      -52,0,1; active=true)
+    createSprite!(game,:label2,:pclabels,1,1,40+156+4,-52,0,1; active=true)
+
+    createSprite!(game,:hand,:pchand,    1,1,40,  -68,0,3; active=true)
+    createSprite!(game,:shadow,:pcshadow,1,1,40,-52+4,0,2; active=false)
+
+    createSprite!(game,:arrow1,:pcarrow,1,1,-32,-52,0,1; active=true)
+    createSprite!(game,:arrow2,:pcarrow,1,1,112,-52,0,1; active=true,wreverse=true)
+
+    createSprite!(game,:slot1,:pcslot,1,1,0,0,0,1; active=true)
+
+    for i in 2:1
+        createSprite!(game,pcslots[i],:pcslot,1,1,0,0,0,1; active=true)
     end
 
-    if (length(game.p.inventory[m.bag])-(m.select[m.bag]-m.cursor[m.bag])) < 8
-        deactivateSprite!(game,:down)
-    else
-        activateSprite!(game,:down)
-    end
+    createText!(game,:name,2,0,0,2,
+        "",[0x00,0x00,0x00,0xff],[0xd6,0xd6,0xce,0xff];
+        active=true,hpad=1,maxchar=24)
+    createText!(game,:lv,2,0,0,2,
+        "",[0x00,0x00,0x00,0xff],[0xd6,0xd6,0xce,0xff];
+        active=true,hpad=1,maxchar=24)
 
-    drawSlots!(game,m)
-    createText!(game,:items,2,0,-63+16*(m.cursor[m.bag]-m.select[m.bag]),2,
-        getItemsStr(game,m),[0x00,0x00,0x00,0xff],[0xd6,0xd6,0xce,0xff];
-        active=true,hpad=1,maxchar=12*150)
-    createText!(game,:amounts,2,90,-63+16*(m.cursor[m.bag]-m.select[m.bag]),2,
-        getAmountsStr(game,m),[0x00,0x00,0x00,0xff],[0xd6,0xd6,0xce,0xff];
-        active=true,hpad=1,maxchar=4*150)
-    createText!(game,:info,2,-117,25,4,
-        game.str[1+5+m.bag][isnothing(s) ? lastindex(game.str[1+5+m.bag]) : s],
-        [0x00,0x00,0x00,0xff],[0xd6,0xd6,0xce,0xff]; active=true)
+    createCC!(game,:boxswitch,animBoxSwitch!,(); n=1)
+    createCC!(game,:dropoff,  animDropOff!,  (); n=1)
+    createCC!(game,:pickup,   animPickUp!,   (); n=1)
+    createCC!(game,:teamdown, animTeamDown!, (); n=1)
+    createCC!(game,:teamup,   animTeamUp!,   (); n=1)
 
-    createCC!(game,:bagswitch,animBagSwitch!,(m,0); n=1)
-    createCallback!(game,:arrows,true,animArrowsMenu!,())
+    createCallback!(game,:arrows,true,animArrowsPC!,())
 
     return
 end
 
-function stateBagsCtrls!(game::GameState,args::Tuple{})
+function statePCCtrls!(game::GameState,args::Tuple{})
     unlockInput!(game)
-    game.ctrl.input.menu.bags = true
+    game.ctrl.input.menu.pc = true
 
     return
 end
 
-function stateBagsClose!(game::GameState,args::Tuple{})
+function statePCClose!(game::GameState,args::Tuple{})
     lockInput!(game)
-    game.ctrl.input.menu.bags = false
+    game.ctrl.input.menu.pc = false
+
+    killCC!(game,:boxswitch)
+    killCC!(game,:dropoff)
+    killCC!(game,:pickup)
+    killCC!(game,:teamdown)
+    killCC!(game,:teamup)
 
     killCallback!(game,:arrows)
-    killCC!(game,:bagswitch)
     
-    deleteSpriteSheets!(game,:arrows,:bags,:items,:markers)
-    deleteBackgrounds!(game,:bag1,:bag2,:bag3)
+    deleteSpriteSheets!(game,:pcbgs,:pclabels,:pchand,:pcshadow,:pcarrow,:pcslot)
+    deleteBackgrounds!(game,:bg,:data,:team,:teaml)
 
     deleteTextsAll!(game)
     deleteFramesAll!(game)
     
     killSpritesAll!(game)
 
-    if game.battle.active
-        stateOpenBattle!(game)
-
-        if game.battle.state.pkmn1.command isa CommandChoose
-            stateInitBattleChoice!(game,())
-        end
-    else
-        stateOpenMap!(game)
-        stateMenuMainOpen!(game,())
-    end
+    stateOpenMap!(game)
 
     return
 end

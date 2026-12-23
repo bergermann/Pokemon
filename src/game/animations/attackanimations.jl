@@ -12,14 +12,14 @@ end
 function btakeDamage!(game::GameState,(target,)::Tuple{Int})    #length: 30
     if game.n[:dmg].c == 1
         switchSprite!(game,blabels[target].pkmn)
-        moveSpriteH!(game,blabels[target].tag,-1)
+        moveSpriteY!(game,blabels[target].tag,-1)
     elseif game.n[:dmg].c == 23
-        moveSpriteH!(game,blabels[target].tag,1)
+        moveSpriteY!(game,blabels[target].tag,1)
     elseif game.n[:dmg].c%4 == 1
         switchSprite!(game,blabels[target].pkmn)
-        moveSpriteH!(game,blabels[target].tag,-2)
+        moveSpriteY!(game,blabels[target].tag,-2)
     elseif game.n[:dmg].c%4 == 3
-        moveSpriteH!(game,blabels[target].tag,2)
+        moveSpriteY!(game,blabels[target].tag,2)
     elseif game.n[:dmg].c == 24
         killCC!(game,:dmg)
 
@@ -155,8 +155,8 @@ end
 
 function bthrowBall!(game::GameState,args::Tuple{})
     if game.n[:throwball].c <= 46
-        moveSpriteW!(game,:ball,4)
-        moveSpriteH!(game,:ball,trunc(Int,(getSpritePosW(game,:ball)-32)^2/300-54),true)
+        moveSpriteX!(game,:ball,4)
+        moveSpriteY!(game,:ball,trunc(Int,(getSpritePosX(game,:ball)-32)^2/300-54),true)
     elseif game.n[:throwball].c == 60
         setSpriteFrame!(game,:ball,2)
     elseif 64 < game.n[:throwball].c <= 84
@@ -166,15 +166,15 @@ function bthrowBall!(game::GameState,args::Tuple{})
         deactivateSprite!(game,:pkmn2)
         setSpriteFrame!(game,:ball,1)
     elseif 100 < game.n[:throwball].c <= 110
-        moveSpriteH!(game,:ball,+3)
+        moveSpriteY!(game,:ball,+3)
     elseif 110 < game.n[:throwball].c <= 120
-        moveSpriteH!(game,:ball,-2)
+        moveSpriteY!(game,:ball,-2)
     elseif 120 < game.n[:throwball].c <= 130
-        moveSpriteH!(game,:ball,+2)
+        moveSpriteY!(game,:ball,+2)
     elseif 130 < game.n[:throwball].c <= 140
-        moveSpriteH!(game,:ball,-1)
+        moveSpriteY!(game,:ball,-1)
     elseif 140 < game.n[:throwball].c <= 150
-        moveSpriteH!(game,:ball,+1)
+        moveSpriteY!(game,:ball,+1)
     elseif game.n[:throwball].c == 160
         killCC!(game,:throwball)
 
@@ -197,12 +197,12 @@ function bwiggleBall!(game::GameState,(dir,)::Tuple{Int8})
     if game.n[:wiggleball].c <= 15
         rotateSprite!(game,:ball,2*Float64(dir))
         if game.n[:wiggleball].c%5 == 0
-            moveSpriteW!(game,:ball,Int(+dir))
+            moveSpriteX!(game,:ball,Int(+dir))
         end
     elseif game.n[:wiggleball].c <= 30
         rotateSprite!(game,:ball,-2*Float64(dir))
         if game.n[:wiggleball].c%5 == 0
-            moveSpriteW!(game,:ball,Int(-dir))
+            moveSpriteX!(game,:ball,Int(-dir))
         end
     elseif game.n[:wiggleball].c == 60
         killCC!(game,:wiggleball)
@@ -286,7 +286,7 @@ end
 
 function bfaint!(game::GameState,(target,)::Tuple{Int})
     if 60 < game.n[:faint].c <= 75
-        moveSpriteH!(game,blabels[target].pkmn,4)
+        moveSpriteY!(game,blabels[target].pkmn,4)
     end
 
     if game.n[:faint].c == 75
@@ -336,11 +336,11 @@ function bswitchOut!(game::GameState,args::Tuple{})
     elseif game.n[:switchout].c == 28
         setSpriteFrame!(game,:ball,1)
     elseif game.n[:switchout].c < 48
-        moveSpriteH!(game,:ball,3)
+        moveSpriteY!(game,:ball,3)
     elseif game.n[:switchout].c == 48
-        moveSpriteW!(game,:tag1,128)
-        moveSpriteW!(game, :hp1,128)
-        moveSpriteW!(game,  :xp,128)
+        moveSpriteX!(game,:tag1,128)
+        moveSpriteX!(game, :hp1,128)
+        moveSpriteX!(game,  :xp,128)
         moveText!(game,:name1,128,0)
         moveText!(game, :lvl1,128,0)
 
@@ -424,9 +424,9 @@ end
 
 function bswitchIn1!(game::GameState,args::Tuple{})
     if game.n[:switchin].c < 40
-        moveSpriteW!(game,:ball,2)
+        moveSpriteX!(game,:ball,2)
         t = game.n[:switchin].c
-        moveSpriteH!(game,:ball,round(Int,24-2.4*t+0.06*t^2),true)
+        moveSpriteY!(game,:ball,round(Int,24-2.4*t+0.06*t^2),true)
         rotateSprite!(game,:ball,18.)
     elseif game.n[:switchin].c == 40
         moveSprite!(game,:ball,-48,24,true)
@@ -444,13 +444,13 @@ function bswitchIn1!(game::GameState,args::Tuple{})
         end
     elseif game.n[:switchin].c == 48+32+1
         killSprites!(game,:particles)
-        moveSpriteH!(game,:ball,3)
+        moveSpriteY!(game,:ball,3)
     elseif 48+32+1 < game.n[:switchin].c <= 48+32+8
-        moveSpriteH!(game,:ball,3)
+        moveSpriteY!(game,:ball,3)
     elseif 96 < game.n[:switchin].c <= 96+16
-        moveSpriteW!(game,:tag1,-8)
-        moveSpriteW!(game, :hp1,-8)
-        moveSpriteW!(game,  :xp,-8)
+        moveSpriteX!(game,:tag1,-8)
+        moveSpriteX!(game, :hp1,-8)
+        moveSpriteX!(game,  :xp,-8)
         moveText!(game,:name1,-8,0)
         moveText!(game, :lvl1,-8,0)
     elseif game.n[:switchin].c == 96+32
@@ -483,8 +483,8 @@ function bswitchIn2!(game::GameState,args::Tuple{})
     elseif game.n[:switchin].c == 96+1
         for i in 1:10; deactivateSprite!(game,Symbol(:spark,i)); end
     elseif 100 < game.n[:switchin].c <= 100 + 16 # 16 frames
-        moveSpriteW!(game,:tag2, 8)
-        moveSpriteW!(game, :hp2, 8)
+        moveSpriteX!(game,:tag2, 8)
+        moveSpriteX!(game, :hp2, 8)
         moveText!(game,:name2, 8, 0)
         moveText!(game,:lvl2, 8, 0)
     elseif game.n[:switchin].c == 128

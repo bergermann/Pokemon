@@ -61,7 +61,7 @@ function manageStaticNPC!(game::GameState,npc::NPC)
     end
     
     setSpriteFrame!(game,npc.sprite,1+3*(Int(npc.dir)-1-2*(npc.dir==DIR_LEFT)))            
-    reverseSpriteW!(game,npc.sprite,npc.dir==DIR_LEFT)
+    reverseSpriteX!(game,npc.sprite,npc.dir==DIR_LEFT)
 
     npc.c1 += 1
 
@@ -93,14 +93,14 @@ function manageDynamicNPC!(game::GameState,npc::NPC)
 
             setSpriteFrame!(game,npc.sprite,
                 1+3*(Int(npc.dir)-1-2*(npc.dir==DIR_LEFT))+1+sum(npc.pos1[1:2])%2)
-            reverseSpriteW!(game,npc.sprite,npc.dir==DIR_LEFT)
+            reverseSpriteX!(game,npc.sprite,npc.dir==DIR_LEFT)
 
             moveSprite!(game,npc.sprite,dirs[npc.dir].x,dirs[npc.dir].y)
         else
             npc.c2 = -1
 
             setSpriteFrame!(game,npc.sprite,1+3*(Int(npc.dir)-1-2*(npc.dir==DIR_LEFT)))
-            reverseSpriteW!(game,npc.sprite,npc.dir==DIR_LEFT)
+            reverseSpriteX!(game,npc.sprite,npc.dir==DIR_LEFT)
         end
     else
         moveSprite!(game,npc.sprite,dirs[npc.dir].x,dirs[npc.dir].y)

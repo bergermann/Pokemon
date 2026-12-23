@@ -107,7 +107,7 @@ function playEvent!(game::GameState)
     elseif c == 6   # mcturn
         game.ctrl.dir = e[3]
         setSpriteFrame!(game,:mc,1+3*(e[3]-1-2*(e[3]==4)))
-        reverseSpriteW!(game,:mc,e[3]==4)
+        reverseSpriteX!(game,:mc,e[3]==4)
     elseif c == 7   # mcemote
         if e[3] < 3
             sid = :mcemote1
@@ -115,7 +115,7 @@ function playEvent!(game::GameState)
             createCC!(game,sid,emote!,(:mc,sid,14); active=true)
         else
             sid = :mcemote3
-            h = getSpritePosH(game,:mc)
+            h = getSpritePosY(game,:mc)
             createSprite!(game,sid,:objects,25,1,0,h+9,0,2; active=true)
             createCC!(game,sid,jump!,(:mc,sid); active=true)
         end
@@ -247,7 +247,7 @@ function playEvent!(game::GameState)
         idx = findfirst(x->x.sprite==id,game.m.npcs.data[1:game.m.npcs.idx])
         npc = game.m.npcs[idx]
         println("walking npc $(npc.id) for $(e[5]) tiles in dir $(e[4])")
-        npc.dir = e[4]; npc.c2 = 1; reverseSpriteW!(game,npc.sprite,npc.dir==4)
+        npc.dir = e[4]; npc.c2 = 1; reverseSpriteX!(game,npc.sprite,npc.dir==4)
         @. npc.mpos = npc.pos1+dirs[npc.dir]
         @. npc.mchunk = modc(npc.mpos)+(game.im.c.r1+1)+game.ctrl.chunk-npc.chunk
         @. npc.mpos = (npc.mpos+15)%16+1 
@@ -260,7 +260,7 @@ function playEvent!(game::GameState)
         idx = findfirst(x->x.sprite==id,game.m.npcs.data[1:game.m.npcs.idx])
         npc = game.m.npcs[idx]
         npc.dir = e[4]
-        npc.dir = e[4]; reverseSpriteW!(game,npc.sprite,npc.dir==4)
+        npc.dir = e[4]; reverseSpriteX!(game,npc.sprite,npc.dir==4)
         setSpriteFrame!(game,npc.sprite,1+3*(npc.dir-1-2*(npc.dir==4)))
     elseif c == 15  # npc emote
         id = game.events.queue.npcs[e[3]]
@@ -270,7 +270,7 @@ function playEvent!(game::GameState)
         if e[4] < 3
             createEmote!(game,npc,e[4])
         else
-            h = getSpritePosH(game,npc.sprite)
+            h = getSpritePosY(game,npc.sprite)
             sid = Symbol(npc.id,:emote,3)
             createSprite!(game,sid,:objects,25,1,0,h+9,0,2; active=true)
             createCC!(game,sid,jump!,(npc.sprite,sid); active=true)
@@ -375,7 +375,7 @@ function emote!(game::GameState,(sprite,sid,offset)::Tuple{Symbol,Symbol,Int})
     moveSprite!(game,sid,Int(w),h-offset,true)
 
     if game.n[sid].c <= 24
-        moveSpriteH!(game,sid,-18+((game.n[sid].c-12)^2)>>3)
+        moveSpriteY!(game,sid,-18+((game.n[sid].c-12)^2)>>3)
     elseif game.n[sid].c == 47
         killSprite!(game,sid)
         killCC!(game,sid)
@@ -390,11 +390,11 @@ end
 
 function jump!(game::GameState,(sprite,sid)::Tuple{Symbol,Symbol})
     w, h = getSpritePos(game,sprite)
-    moveSpriteW!(game,sid,Int(w),true)
+    moveSpriteX!(game,sid,Int(w),true)
 
     if game.n[sid].c <= 19
         println("i: ",game.n[sid].c,", moving $sprite by ",(game.n[sid].c-11)>>2)
-        moveSpriteH!(game,sprite,(game.n[sid].c-8)>>2)
+        moveSpriteY!(game,sprite,(game.n[sid].c-8)>>2)
     else
         killSprite!(game,sid)
         killCC!(game,sid)

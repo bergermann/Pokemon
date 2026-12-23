@@ -143,39 +143,39 @@ function copySprite!(game::GameState,idold::Symbol,idnew::Symbol)
     return
 end
 
-function moveSprite!(game::GameState,id::Symbol,w::Int,h::Int,absolute::Bool=false)
+function moveSprite!(game::GameState,id::Symbol,x::Int,y::Int,absolute::Bool=false)
     s = game.im.s.sprites[id]
 
     if absolute
-        game.im.s.sheets[s.sheet].pos[1,s.slot] = w
-        game.im.s.sheets[s.sheet].pos[2,s.slot] = h
+        game.im.s.sheets[s.sheet].pos[1,s.slot] = x
+        game.im.s.sheets[s.sheet].pos[2,s.slot] = y
     else
-        game.im.s.sheets[s.sheet].pos[1,s.slot] += w
-        game.im.s.sheets[s.sheet].pos[2,s.slot] += h
+        game.im.s.sheets[s.sheet].pos[1,s.slot] += x
+        game.im.s.sheets[s.sheet].pos[2,s.slot] += y
     end
 
     return
 end
 
-function moveSpriteW!(game::GameState,id::Symbol,w::Int,absolute::Bool=false)
+function moveSpriteX!(game::GameState,id::Symbol,x::Int,absolute::Bool=false)
     s = game.im.s.sprites[id]
 
     if absolute
-        game.im.s.sheets[s.sheet].pos[1,s.slot] = w
+        game.im.s.sheets[s.sheet].pos[1,s.slot] = x
     else
-        game.im.s.sheets[s.sheet].pos[1,s.slot] += w
+        game.im.s.sheets[s.sheet].pos[1,s.slot] += x
     end
 
     return
 end
 
-function moveSpriteH!(game::GameState,id::Symbol,h::Int,absolute::Bool=false)
+function moveSpriteY!(game::GameState,id::Symbol,y::Int,absolute::Bool=false)
     s = game.im.s.sprites[id]
 
     if absolute
-        game.im.s.sheets[s.sheet].pos[2,s.slot] = h
+        game.im.s.sheets[s.sheet].pos[2,s.slot] = y
     else
-        game.im.s.sheets[s.sheet].pos[2,s.slot] += h
+        game.im.s.sheets[s.sheet].pos[2,s.slot] += y
     end
 
     return
@@ -206,14 +206,14 @@ function moveSprites!(game::GameState,sheet::Symbol,d::MPos,n::Int)
     return
 end
 
-function moveSpritesW!(game::GameState,sheet::Symbol,w::Int)
-    @views game.im.s.sheets[sheet].pos[1,:] .+= w
+function moveSpritesX!(game::GameState,sheet::Symbol,x::Int)
+    @views game.im.s.sheets[sheet].pos[1,:] .+= x
 
     return
 end
 
-function moveSpritesH!(game::GameState,sheet::Symbol,h::Int)
-    @views game.im.s.sheets[sheet].pos[2,:] .+= h
+function moveSpritesY!(game::GameState,sheet::Symbol,y::Int)
+    @views game.im.s.sheets[sheet].pos[2,:] .+= y
 
     return
 end
@@ -283,19 +283,19 @@ function reverseSprite!(game::GameState,id::Symbol,dir::Int,absolute::Bool=false
     return
 end
 
-function reverseSprite!(game::GameState,id::Symbol,w::Bool,h::Bool,absolute::Bool=false)
+function reverseSprite!(game::GameState,id::Symbol,x::Bool,y::Bool,absolute::Bool=false)
     s = game.im.s.sprites[id]
     
     if absolute
-        game.im.s.sheets[s.sheet].rev[1,s.slot] = w
-        game.im.s.sheets[s.sheet].rev[2,s.slot] = h
+        game.im.s.sheets[s.sheet].rev[1,s.slot] = x
+        game.im.s.sheets[s.sheet].rev[2,s.slot] = y
     else
-        if w
+        if x
             game.im.s.sheets[s.sheet].rev[1,s.slot] =
                 !game.im.s.sheets[s.sheet].rev[1,s.slot]
         end
 
-        if h
+        if y
             game.im.s.sheets[s.sheet].rev[2,s.slot] =
                 !game.im.s.sheets[s.sheet].rev[2,s.slot]
         end
@@ -304,7 +304,7 @@ function reverseSprite!(game::GameState,id::Symbol,w::Bool,h::Bool,absolute::Boo
     return
 end
 
-function reverseSpriteW!(game::GameState,id::Symbol,value::Bool)
+function reverseSpriteX!(game::GameState,id::Symbol,value::Bool)
     s = game.im.s.sprites[id]
     
     game.im.s.sheets[s.sheet].rev[1,s.slot] = value
@@ -312,7 +312,7 @@ function reverseSpriteW!(game::GameState,id::Symbol,value::Bool)
     return
 end
 
-function reverseSpriteH!(game::GameState,id::Symbol,value::Bool)
+function reverseSpriteY!(game::GameState,id::Symbol,value::Bool)
     s = game.im.s.sprites[id]
     
     game.im.s.sheets[s.sheet].rev[2,s.slot] = value
@@ -320,39 +320,39 @@ function reverseSpriteH!(game::GameState,id::Symbol,value::Bool)
     return
 end
 
-function scaleSprite!(game::GameState,id::Symbol,w::Float64,h::Float64,absolute::Bool=false)
+function scaleSprite!(game::GameState,id::Symbol,x::Float64,y::Float64,absolute::Bool=false)
     s = game.im.s.sprites[id]
 
     if absolute
-        game.im.s.sheets[s.sheet].scale[1,s.slot] = w
-        game.im.s.sheets[s.sheet].scale[2,s.slot] = h
+        game.im.s.sheets[s.sheet].scale[1,s.slot] = x
+        game.im.s.sheets[s.sheet].scale[2,s.slot] = y
     else
-        game.im.s.sheets[s.sheet].scale[1,s.slot] += w
-        game.im.s.sheets[s.sheet].scale[2,s.slot] += h
+        game.im.s.sheets[s.sheet].scale[1,s.slot] += x
+        game.im.s.sheets[s.sheet].scale[2,s.slot] += y
     end
 
     return
 end
 
-function scaleSpriteW!(game::GameState,id::Symbol,w::Float64,absolute::Bool=false)
+function scaleSpriteX!(game::GameState,id::Symbol,x::Float64,absolute::Bool=false)
     s = game.im.s.sprites[id]
 
     if absolute
-        game.im.s.sheets[s.sheet].scale[1,s.slot] = w
+        game.im.s.sheets[s.sheet].scale[1,s.slot] = x
     else
-        game.im.s.sheets[s.sheet].scale[1,s.slot] += w
+        game.im.s.sheets[s.sheet].scale[1,s.slot] += x
     end
 
     return
 end
 
-function scaleSpriteH!(game::GameState,id::Symbol,h::Float64,absolute::Bool=false)
+function scaleSpriteY!(game::GameState,id::Symbol,y::Float64,absolute::Bool=false)
     s = game.im.s.sprites[id]
 
     if absolute
-        game.im.s.sheets[s.sheet].scale[2,s.slot] = h
+        game.im.s.sheets[s.sheet].scale[2,s.slot] = y
     else
-        game.im.s.sheets[s.sheet].scale[2,s.slot] += h
+        game.im.s.sheets[s.sheet].scale[2,s.slot] += y
     end
 
     return
@@ -473,13 +473,13 @@ function getSpritePos(game::GameState,id::Symbol)
     return game.im.s.sheets[s.sheet].pos[:,s.slot]
 end
 
-function getSpritePosW(game::GameState,id::Symbol)
+function getSpritePosX(game::GameState,id::Symbol)
     s = game.im.s.sprites[id]
 
     return game.im.s.sheets[s.sheet].pos[1,s.slot]
 end
 
-function getSpritePosH(game::GameState,id::Symbol)
+function getSpritePosY(game::GameState,id::Symbol)
     s = game.im.s.sprites[id]
 
     return game.im.s.sheets[s.sheet].pos[2,s.slot]
@@ -493,13 +493,13 @@ function getSpriteScale(game::GameState,id::Symbol)
     return game.im.s.sheets[s.sheet].scale[:,s.slot]
 end
 
-function getSpriteScaleW(game::GameState,id::Symbol)
+function getSpriteScaleX(game::GameState,id::Symbol)
     s = game.im.s.sprites[id]
 
     return game.im.s.sheets[s.sheet].scale[1,s.slot]
 end
 
-function getSpriteScaleH(game::GameState,id::Symbol)
+function getSpriteScaleY(game::GameState,id::Symbol)
     s = game.im.s.sprites[id]
 
     return game.im.s.sheets[s.sheet].scale[2,s.slot]

@@ -147,7 +147,7 @@ function stateOpenBattleIntro!(game::GameState)
         createSprite!(game,:grass1,:fol,1,1,  0,-8,10,3; active=true)
         createSprite!(game,:grass2,:fol,1,1,256,-8,10,3; active=true)
 
-        moveSpriteW!(game,:pkmn2,-240)
+        moveSpriteX!(game,:pkmn2,-240)
     else
         createSprite!(game,:opp,:battleropp,1,1,56-240,-28-16,10,3; active=true)
         bid = Int(game.battle.state[2].pkmn.ball)
@@ -163,13 +163,13 @@ function stateOpenBattleIntro!(game::GameState)
 
     scaleSprite!(game,:pkmn1,0.,0.,true)
 
-    moveSpriteW!(game,:pad1, 240)
-    moveSpriteW!(game,:pad2,-240)
+    moveSpriteX!(game,:pad1, 240)
+    moveSpriteX!(game,:pad2,-240)
 
-    moveSpriteW!(game,:tag1, 128); moveSpriteW!(game,:tag2,-128)
+    moveSpriteX!(game,:tag1, 128); moveSpriteX!(game,:tag2,-128)
 
-    moveSpriteW!(game,:hp1, 128); moveSpriteW!(game,:hp2,-128)
-    moveSpriteW!(game, :xp, 128);
+    moveSpriteX!(game,:hp1, 128); moveSpriteX!(game,:hp2,-128)
+    moveSpriteX!(game, :xp, 128);
 
     moveTextW!(game,:name1, 128); moveTextW!(game,:lvl1, 128)
     moveTextW!(game,:name2,-128); moveTextW!(game,:lvl2,-128)

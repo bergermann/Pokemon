@@ -48,7 +48,7 @@ function mapAction!(game::GameState)
         # FIX properly handle npc direction update and interaction while moving?
         dir = invdir(game.ctrl.dir)
         setSpriteFrame!(game,npc[].sprite,1+3*(Int(dir)-1-2*(dir==DIR_LEFT)))            
-        reverseSpriteW!(game,npc[].sprite,dir==DIR_LEFT)
+        reverseSpriteX!(game,npc[].sprite,dir==DIR_LEFT)
 
         if npc[].event != Symbol() && evalFlagSet(game,events[npc[].event][1])
             setupEvent!(game,npc[].event)

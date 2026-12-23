@@ -7,10 +7,10 @@ function animMenuPkmnWiggle!(game::GameState,args::Tuple{})
             setSpriteFrame!(game,mplabels[i].ic,Int(div(game.frame%16,8)+1))
 
             if i == 1
-                moveSpriteH!(game,mplabels[i].ic,
+                moveSpriteY!(game,mplabels[i].ic,
                     -44-2*Int(div(game.frame%16,8)),true)
             else
-                moveSpriteH!(game,mplabels[i].ic,
+                moveSpriteY!(game,mplabels[i].ic,
                     -63+24*(i-2)-2*Int(div(game.frame%16,8)),true)
             end
 
@@ -118,10 +118,10 @@ end
 function animArrowsMenu!(game::GameState,args::Tuple{})
     s = (game.frame%48) < 24
 
-    moveSpriteW!(game,:left,-90-4*s-(1-2*s)*Int(div((game.frame%24),6)),true)
-    moveSpriteW!(game,:right,-22+4*s+(1-2*s)*Int(div((game.frame%24),6)),true)
-    moveSpriteH!(game,:up,-66-4*s-(1-2*s)*Int(div((game.frame%24),6)),true)
-    moveSpriteH!(game,:down,66+4*s+(1-2*s)*Int(div((game.frame%24),6)),true)
+    moveSpriteX!(game,:left,-90-4*s-(1-2*s)*Int(div((game.frame%24),6)),true)
+    moveSpriteX!(game,:right,-22+4*s+(1-2*s)*Int(div((game.frame%24),6)),true)
+    moveSpriteY!(game,:up,-66-4*s-(1-2*s)*Int(div((game.frame%24),6)),true)
+    moveSpriteY!(game,:down,66+4*s+(1-2*s)*Int(div((game.frame%24),6)),true)
 
     return
 end
@@ -132,9 +132,9 @@ function animBagSwitch!(game::GameState,(m,dir,)::Tuple{MenuBags,Int,})
     end
 
     if game.n[:bagswitch].c == 1
-        moveSpriteW!(game,:marker,-84+8*m.bag,true)
-        moveSpriteH!(game,:bag,-1)
-        moveSpriteH!(game,:cursor,-71+16*m.cursor[m.bag],true)
+        moveSpriteX!(game,:marker,-84+8*m.bag,true)
+        moveSpriteY!(game,:bag,-1)
+        moveSpriteY!(game,:cursor,-71+16*m.cursor[m.bag],true)
 
         moveText!(game,:items,0,-63+16*(m.cursor[m.bag]-m.select[m.bag]),true)
         moveText!(game,:amounts,90,-63+16*(m.cursor[m.bag]-m.select[m.bag]),true)
@@ -160,14 +160,14 @@ function animBagSwitch!(game::GameState,(m,dir,)::Tuple{MenuBags,Int,})
         switchText!(game,:items)
         switchText!(game,:amounts)
     elseif game.n[:bagswitch].c < 4
-        moveSpriteH!(game,:bag,-1)
+        moveSpriteY!(game,:bag,-1)
     elseif game.n[:bagswitch].c == 4
-        moveSpriteH!(game,:bag,-1)
+        moveSpriteY!(game,:bag,-1)
         setSpriteFrame!(game,:bag,m.bag)
     elseif game.n[:bagswitch].c < 8
-        moveSpriteH!(game,:bag,1)
+        moveSpriteY!(game,:bag,1)
     else game.n[:bagswitch].c
-        moveSpriteH!(game,:bag,1)
+        moveSpriteY!(game,:bag,1)
 
         for i in 1:5
             if game.im.text.texts[mbslots[i]].pos[1] > -56+64*2

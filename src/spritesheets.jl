@@ -47,6 +47,14 @@ const spritesheets = Base.ImmutableDict(
     # :keys       => SSD( 24, 24, 1, 1,"menubag/keys.png"),
     :markers    => SSD(  4,  4, 2, 1,"menubag/marker.png"),
 
+    # menupc
+    :pcbgs      =>SSD(156,116, 1, 2,"pc/backgrounds.png"),
+    :pclabels   =>SSD(124, 22, 1, 2,"pc/labels.png"),
+    :pchand     =>SSD( 32, 32, 4, 1,"pc/hands.png"),
+    :pcarrow    =>SSD(  8, 12, 1, 2,"pc/arrow.png"),
+    :pcshadow   =>SSD( 12,  7, 1, 1,"pc/shadow.png"),
+    :pcslot     =>SSD( 32, 24, 1, 6,"pc/team_slot.png"),
+
     # battle
     :battlermc  => SSD( 64, 64, 4,  1,"battle/battlers/mc1.png"),
     :pads       => SSD(128, 32, 1,  2,"battle/pads/grass1.png"),

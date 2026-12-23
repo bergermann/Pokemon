@@ -152,7 +152,7 @@ function inputMove!(game::GameState,inputs::Inputs)
         if game.ctrl.dir != dir
             game.ctrl.dir = dir
             
-            reverseSpriteW!(game,:mc,dir==DIR_LEFT)
+            reverseSpriteX!(game,:mc,dir==DIR_LEFT)
 
             setSpriteFrame!(game,:mc,1+3*(Int(dir)-1-2*(dir==DIR_LEFT))+1)
 
@@ -167,7 +167,7 @@ function inputMove!(game::GameState,inputs::Inputs)
         return
     end
     
-    reverseSpriteW!(game,:mc,dir==DIR_LEFT)
+    reverseSpriteX!(game,:mc,dir==DIR_LEFT)
     
     setEncounter!(game,col)
     if col == 0x14; checkTeleport!(game); end

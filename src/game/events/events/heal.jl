@@ -33,7 +33,7 @@ eventHealCenter!(game::GameState,args::Tuple{}) = eventHealCenter!(game,(false,)
 function animHealCenter!(game::GameState,(l,)::Tuple{Int})
     if game.n[:heal].c == 0
         setSpriteFrame!(game,:npc420581889,4)
-        reverseSpriteW!(game,:npc420581889,true)
+        reverseSpriteX!(game,:npc420581889,true)
     elseif 60 <= game.n[:heal].c < 60+l*30
         if game.n[:heal].c%30 == 0
             activateSprite!(game,mplabels[div((game.n[:heal].c-60),30)+1].b)
@@ -49,7 +49,7 @@ function animHealCenter!(game::GameState,(l,)::Tuple{Int})
         for i in 1:l; killSprite!(game,mplabels[i].b); end
     elseif game.n[:heal].c == 90+l*30+96+60
         setSpriteFrame!(game,:npc420581889,7)
-        reverseSpriteW!(game,:npc420581889,false)
+        reverseSpriteX!(game,:npc420581889,false)
     elseif game.n[:heal].c == 90+l*30+96+90
         setSpriteFrame!(game,:npc420581889,8)
     elseif game.n[:heal].c == 90+l*30+96+135

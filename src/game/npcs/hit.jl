@@ -151,7 +151,7 @@ function manageTrainerHit2!(game::GameState,()::Tuple{})
             # checkChunks!(game,npc) # FIX
 
             setSpriteFrame!(game,npc.sprite,1+3*(npc.dir-1-2*(npc.dir==4))+1+sum(npc.pos1)%2)
-            reverseSpriteW!(game,npc.sprite,npc.dir==4)
+            reverseSpriteX!(game,npc.sprite,npc.dir==4)
 
             moveSprite!(game,npc.sprite,dirs[npc.dir][2],dirs[npc.dir][1])
         end

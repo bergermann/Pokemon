@@ -171,8 +171,8 @@ function stateOpenBattleIntro!(game::GameState)
     moveSpriteX!(game,:hp1, 128); moveSpriteX!(game,:hp2,-128)
     moveSpriteX!(game, :xp, 128);
 
-    moveTextW!(game,:name1, 128); moveTextW!(game,:lvl1, 128)
-    moveTextW!(game,:name2,-128); moveTextW!(game,:lvl2,-128)
+    moveTextX!(game,:name1, 128); moveTextX!(game,:lvl1, 128)
+    moveTextX!(game,:name2,-128); moveTextX!(game,:lvl2,-128)
 
     return
 end

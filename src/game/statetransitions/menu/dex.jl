@@ -140,8 +140,8 @@ function animDexScroll!(game::GameState,args::Tuple{})
     
     moveSpritesY!(game,:dexball,-game.ctrl.input.menu.menudex.speed)
     moveSpritesY!(game,   :pkmn,-game.ctrl.input.menu.menudex.speed*4)
-    moveTextH!(game,:numbers,-game.ctrl.input.menu.menudex.speed)
-    moveTextH!(game,  :names,-game.ctrl.input.menu.menudex.speed)
+    moveTextY!(game,:numbers,-game.ctrl.input.menu.menudex.speed)
+    moveTextY!(game,  :names,-game.ctrl.input.menu.menudex.speed)
         
     rotateSprite!(game,:wheel,22.5*(s-1+d),true)
 
@@ -351,8 +351,8 @@ function stateDexInfoClose!(game::GameState,args::Tuple{})
         game.im.s.sheets[:dexball].pos[2,i] += 16*i
     end
 
-    moveTextH!(game,:numbers,-7-16*(s-1),true)
-    moveTextH!(game,  :names,-7-16*(s-1),true)
+    moveTextY!(game,:numbers,-7-16*(s-1),true)
+    moveTextY!(game,  :names,-7-16*(s-1),true)
 
     activateText!(game,:numbers)
     activateText!(game,  :names)

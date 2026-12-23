@@ -249,31 +249,31 @@ function deactivateText!(game::GameState,name::Symbol)
     return
 end
 
-function moveText!(game::GameState,name::Symbol,w::Int,h::Int,absolute::Bool=false)
+function moveText!(game::GameState,name::Symbol,x::Int,y::Int,absolute::Bool=false)
     if absolute
-        game.im.text.texts[name].pos[1:2] .= w,h
+        game.im.text.texts[name].pos[1:2] .= x,y
     else
-        game.im.text.texts[name].pos[1:2] .+= w,h
+        game.im.text.texts[name].pos[1:2] .+= x,y
     end
 
     return
 end
 
-function moveTextW!(game::GameState,name::Symbol,w::Int,absolute::Bool=false)
+function moveTextX!(game::GameState,name::Symbol,x::Int,absolute::Bool=false)
     if absolute
-        game.im.text.texts[name].pos[1] = w
+        game.im.text.texts[name].pos[1] = x
     else
-        game.im.text.texts[name].pos[1] += w
+        game.im.text.texts[name].pos[1] += x
     end
 
     return
 end
 
-function moveTextH!(game::GameState,name::Symbol,h::Int,absolute::Bool=false)
+function moveTextY!(game::GameState,name::Symbol,y::Int,absolute::Bool=false)
     if absolute
-        game.im.text.texts[name].pos[2] = h
+        game.im.text.texts[name].pos[2] = y
     else
-        game.im.text.texts[name].pos[2] += h
+        game.im.text.texts[name].pos[2] += y
     end
 
     return

@@ -36,8 +36,8 @@ function inputPC!(game::GameState,inputs::Inputs)
             lockInput!(game)
             game.ctrl.input.menu.pc = false
 
-            createCC!(game,:scenet,sceneTransition!,(16,8,
-                F(statePCClose!),F0); active=true,n=1)
+            createCC!(game,:scenet,sceneTransition!,(16,8,F(statePCClose!),F0);
+                active=true,n=1)
 
             return
         end
@@ -94,8 +94,8 @@ function inputPC!(game::GameState,inputs::Inputs)
             return
         elseif m.slot%6 == 1
             m.slot += 5
-        elseif m.slot%6 == 0
-            m.slot += 5
+        else
+            m.slot -= 1
         end     
     elseif inputs.right.press
         if m.team
@@ -112,10 +112,10 @@ function inputPC!(game::GameState,inputs::Inputs)
             game.callbacks[:boxswitch].args = (+1,)
 
             return
-        elseif m.slot%6 == 1
-            m.slot += 5
         elseif m.slot%6 == 0
-            m.slot += 5
+            m.slot -= 5
+        else
+            m.slot += 1
         end
     end
     
@@ -124,7 +124,17 @@ function inputPC!(game::GameState,inputs::Inputs)
     # setText!(game,:name,)
     # setSpriteIdx!(game,:pkmn,)
     
-    # moveSprite!(game,:hand,0,0,true)
+    if m.slot == -1
+        moveSprite!(game,:hand,0,0,true)
+    elseif m.slot == 0
+        moveSprite!(game,:hand,40,-68,true)
+    else
+        x = -20+24*((m.slot-1)%6)
+        y = -48+24*div(m.slot-1,6)
+        moveSprite!(game,:hand,x,y,true)
+    end
+
+    println(m.slot)
 
     return
 end

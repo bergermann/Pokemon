@@ -15,7 +15,7 @@ const pcslots = Base.ImmutableDict([i => Symbol(:slot,i) for i in 1:65]...)
 function statePCOpen!(game::GameState,args::Tuple{})
     game.ctrl.input.move = false
     game.ctrl.input.map = false
-    
+
     game.ctrl.input.menu.menupc.slot = 0
     game.ctrl.input.menu.menupc.selected = 0
     game.ctrl.input.menu.menupc.team = false
@@ -36,7 +36,7 @@ function statePCOpen!(game::GameState,args::Tuple{})
     loadSpriteSheets!(game,:pcbgs,:pclabels,:pchand,:pcshadow,:pcarrow,:pcslot)
 
     createBackground!(game,:bg,   "backgrounds/pc/background.png",-120,-80,1; active=true)
-    createBackground!(game,:data, "backgrounds/pc/data.png",      -120,-78,2; active=true)
+    createBackground!(game,:data, "backgrounds/pc/data.png",      -120,-78,3; active=true)
     createBackground!(game,:team, "backgrounds/pc/team.png",      -38,-80-160,4; active=true)
     createBackground!(game,:teaml,"backgrounds/pc/team_label.png",-38,-80,2; active=true)
 
@@ -48,8 +48,8 @@ function statePCOpen!(game::GameState,args::Tuple{})
     createSprite!(game,:label1,:pclabels,1,1,40,-52,0,1; active=true)
     createSprite!(game,:label2,:pclabels,1,1,40,-52,0,1; active=true)
 
-    createSprite!(game,:hand,:pchand,    1,1,40,  -68,0,3; active=true)
-    createSprite!(game,:shadow,:pcshadow,1,1,40,-52+4,0,2; active=false)
+    createSprite!(game,:hand,:pchand,    1,1,40,-68,0,3; active=true)
+    createSprite!(game,:shadow,:pcshadow,1,1,40,-48,0,2; active=false)
 
     createSprite!(game,:arrow1,:pcarrow,1,1,-32,-52,0,1; active=true)
     createSprite!(game,:arrow2,:pcarrow,1,1,112,-52,0,1; active=true,wreverse=true)
@@ -59,6 +59,11 @@ function statePCOpen!(game::GameState,args::Tuple{})
     for i in 2:1
         createSprite!(game,pcslots[i],:pcslot,1,1,0,0,0,1; active=true)
     end
+
+    createText!(game,:box1,2,26,-60,2, "Box $(game.ctrl.input.menu.menupc.box)",
+        [0xff,0xff,0xff,0xff],[0x39,0x39,0x39,0xff]; active=true,maxchar=8)
+    createText!(game,:box2,2,26,-60,2, "",
+        [0xff,0xff,0xff,0xff],[0x39,0x39,0x39,0xff]; active=false,maxchar=8)
 
     createText!(game,:name,2,0,0,2,
         "",[0x00,0x00,0x00,0xff],[0xd6,0xd6,0xce,0xff];

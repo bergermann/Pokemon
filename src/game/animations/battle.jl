@@ -233,16 +233,16 @@ function animWiggleBattle!(game::GameState,args::Tuple{})
         moveSpriteY!(game,:tag1,11,true)
         moveSpriteY!(game, :hp1,11,true)
         moveSpriteY!(game,  :xp,27,true)
-        moveTextH!(game,:name1,-5,true)
-        moveTextH!(game,:lvl1,-5,true)
+        moveTextY!(game,:name1,-5,true)
+        moveTextY!(game,:lvl1,-5,true)
     elseif game.frame%0x20 == 0x18
         moveSpriteY!(game,:pkmn1,24,true)
     elseif game.frame%0x20 == 0x00
         moveSpriteY!(game,:tag1,12,true)
         moveSpriteY!(game, :hp1,12,true)
         moveSpriteY!(game,  :xp,28,true)
-        moveTextH!(game,:name1,-4,true)
-        moveTextH!(game,:lvl1,-4,true)
+        moveTextY!(game,:name1,-4,true)
+        moveTextY!(game,:lvl1,-4,true)
     end
 
     return
@@ -253,8 +253,8 @@ function resetWiggle!(game)
     moveSpriteY!(game,:tag1,12,true)
     moveSpriteY!(game,  :xp,28,true)
     moveSpriteY!(game, :hp1,12,true)
-    moveTextH!(game,:name1,-4,true)
-    moveTextH!(game,:lvl1,-4,true)
+    moveTextY!(game,:name1,-4,true)
+    moveTextY!(game,:lvl1,-4,true)
 
     return
 end

@@ -2,6 +2,7 @@
 function animBoxSwitch!(game::GameState,(dir,)::Tuple{Int})
     moveSpritesX!(game,:pcbgs,   -dir*5)
     moveSpritesX!(game,:pclabels,-dir*5)
+    moveTextX!(game,:box1,-dir*5); moveTextX!(game,:box2,-dir*5)
     
     if game.n[:boxswitch].c == 1
         game.ctrl.input.menu.menupc.box = (game.ctrl.input.menu.menupc.box+dir+15)%16+1
@@ -10,8 +11,13 @@ function animBoxSwitch!(game::GameState,(dir,)::Tuple{Int})
 
         activateSprite!(game,:bg2); moveSpriteX!(game,:bg2,dir*160)
         activateSprite!(game,:label2); moveSpriteX!(game,:label2,dir*160)
+
         setSpriteIdx!(game,:label2,game.ctrl.input.menu.menupc.box)
         setSpriteIdx!(game,:bg2,game.ctrl.input.menu.menupc.box)
+
+        activateText!(game,:box2)
+        setText!(game,:box2,"Box $(game.ctrl.input.menu.menupc.box)")
+        moveTextX!(game,:box2,dir*160)
     elseif game.n[:boxswitch].c == 32
         game.callbacks[:bg].args = (game.frame,)
         activateSprite!(game,:arrow1); activateSprite!(game,:arrow2)
@@ -23,6 +29,10 @@ function animBoxSwitch!(game::GameState,(dir,)::Tuple{Int})
         setSpriteIdx!(game,:label1,game.ctrl.input.menu.menupc.box)
         moveSpriteX!(game,:label1,40,true)
         deactivateSprite!(game,:label2); moveSpriteX!(game,:label2,40,true)
+
+        setText!(game,:box1,"Box $(game.ctrl.input.menu.menupc.box)")
+        moveTextX!(game,:box1,26,true)
+        deactivateText!(game,:box2)
 
         game.callbacks[:boxswitch].active = false
         game.n[:boxswitch].c = 1

@@ -1,5 +1,7 @@
 
 function animBoxSwitch!(game::GameState,(dir,)::Tuple{Int})
+    game.callbacks[:bg].args = (game.frame,)
+
     moveSpritesX!(game,:pcbgs,   -dir*5)
     moveSpritesX!(game,:pclabels,-dir*5)
     moveTextX!(game,:box1,-dir*5); moveTextX!(game,:box2,-dir*5)
@@ -19,7 +21,6 @@ function animBoxSwitch!(game::GameState,(dir,)::Tuple{Int})
         setText!(game,:box2,"Box $(game.ctrl.input.menu.menupc.box)")
         moveTextX!(game,:box2,dir*160)
     elseif game.n[:boxswitch].c == 32
-        game.callbacks[:bg].args = (game.frame,)
         activateSprite!(game,:arrow1); activateSprite!(game,:arrow2)
         
         setSpriteIdx!(game,:bg1,game.ctrl.input.menu.menupc.box)
@@ -39,8 +40,6 @@ function animBoxSwitch!(game::GameState,(dir,)::Tuple{Int})
 
         unlockInput!(game)
 
-        println(game.ctrl.input.menu.menupc.box)
-
         return
     end
 
@@ -58,10 +57,51 @@ function animPickUp!(game::GameState,args::Tuple{})
 end
 
 function animTeamDown!(game::GameState,args::Tuple{})
+    game.im.b.backgrounds[:team].pos.y = -80-160+8*game.n[:teamdown].c
+    # moveSpritesX!(game,:pcbgs,   -dir*5)
+    # moveSpritesX!(game,:pclabels,-dir*5)
+    # moveTextX!(game,:box1,-dir*5); moveTextX!(game,:box2,-dir*5)
+    
+    if game.n[:teamdown].c == 1
+
+    elseif game.n[:teamdown].c == 20
+        game.ctrl.input.menu.menupc.team = true
+        game.ctrl.input.menu.menupc.slot = 1
+
+        game.callbacks[:teamdown].active = false
+        game.n[:teamdown].c = 1
+
+        unlockInput!(game)
+
+        return
+    end
+
+    game.n[:teamdown].c += 1
+
     return
 end
 
 function animTeamUp!(game::GameState,args::Tuple{})
+    game.im.b.backgrounds[:team].pos.y = -80-8*game.n[:teamup].c
+    # moveSpritesX!(game,:pcbgs,   -dir*5)
+    # moveSpritesX!(game,:pclabels,-dir*5)
+    # moveTextX!(game,:box1,-dir*5); moveTextX!(game,:box2,-dir*5)
+    
+    if game.n[:teamup].c == 1
+
+    elseif game.n[:teamup].c == 20
+        game.ctrl.input.menu.menupc.team = false
+
+        game.callbacks[:teamup].active = false
+        game.n[:teamup].c = 1
+
+        unlockInput!(game)
+
+        return
+    end
+
+    game.n[:teamup].c += 1
+
     return
 end
 

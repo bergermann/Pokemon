@@ -8,8 +8,7 @@ function inputPC!(game::GameState,inputs::Inputs)
         end
 
         if m.slot == -1
-            lockInput!(game)
-            activateCallback!(game,:teamdown); return
+            lockInput!(game); activateCallback!(game,:teamdown); return
         elseif m.slot == 0
             return
         end
@@ -27,9 +26,7 @@ function inputPC!(game::GameState,inputs::Inputs)
         return
     elseif inputs.B.press
         if m.team && m.selected == 0
-            lockInput!(game)
-            
-            activateCallback!(game,:teamup); return
+            lockInput!(game); activateCallback!(game,:teamup); return
         end
 
         if m.selected == 0
@@ -53,7 +50,7 @@ function inputPC!(game::GameState,inputs::Inputs)
         end
 
         if m.slot == -1
-            m.slot = 0
+            m.slot = 0; reverseSpriteY!(game,:hand,false)
         elseif m.slot == 0
             m.slot = 3
         elseif m.slot > 24
@@ -69,9 +66,9 @@ function inputPC!(game::GameState,inputs::Inputs)
         end
 
         if m.slot == -1
-            m.slot = 25
+            m.slot = 25; reverseSpriteY!(game,:hand,false)
         elseif m.slot == 0
-            m.slot = -1
+            m.slot = -1; reverseSpriteY!(game,:hand,true)
         elseif m.slot < 7
             m.slot = 0
         else
@@ -124,17 +121,26 @@ function inputPC!(game::GameState,inputs::Inputs)
     # setText!(game,:name,)
     # setSpriteIdx!(game,:pkmn,)
     
-    if m.slot == -1
-        moveSprite!(game,:hand,0,0,true)
-    elseif m.slot == 0
-        moveSprite!(game,:hand,40,-68,true)
-    else
-        x = -20+24*((m.slot-1)%6)
-        y = -48+24*div(m.slot-1,6)
-        moveSprite!(game,:hand,x,y,true)
-    end
+    activateSprite!(game,:shadow,m.slot>0 && !m.team)
 
-    println(m.slot)
+    if m.team
+        if m.slot == 1
+            moveSprite!(game,:hand,-20,-64,true)
+        else
+            moveSprite!(game,:hand,-20,-64,true)
+        end
+    else
+        if m.slot == -1
+            moveSprite!(game,:hand,-20,-64,true)
+        elseif m.slot == 0
+            moveSprite!(game,:hand,40,-68,true)
+        else
+            x = -20+24*((m.slot-1)%6)
+            y = -48+24*div(m.slot-1,6)
+            moveSprite!(game,:hand,  x,y,   true)
+            moveSprite!(game,:shadow,x,y+20,true)
+        end
+    end
 
     return
 end

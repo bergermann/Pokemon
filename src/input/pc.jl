@@ -44,75 +44,67 @@ function inputPC!(game::GameState,inputs::Inputs)
         return
     elseif inputs.down.press
         if m.team
-
-
-            return
-        end
-
-        if m.slot == -1
-            m.slot = 0; reverseSpriteY!(game,:hand,false)
-        elseif m.slot == 0
-            m.slot = 3
-        elseif m.slot > 24
-            m.slot -= 24
+            m.slot = m.slot%6+1
         else
-            m.slot += 6
+            if m.slot == -1
+                m.slot = 0; reverseSpriteY!(game,:hand,false)
+            elseif m.slot == 0
+                m.slot = 3
+            elseif m.slot > 24
+                m.slot -= 24
+            else
+                m.slot += 6
+            end
         end
     elseif inputs.up.press
         if m.team
-
-
-            return
-        end
-
-        if m.slot == -1
-            m.slot = 25; reverseSpriteY!(game,:hand,false)
-        elseif m.slot == 0
-            m.slot = -1; reverseSpriteY!(game,:hand,true)
-        elseif m.slot < 7
-            m.slot = 0
+            m.slot = (m.slot+4)%6+1
         else
-            m.slot -= 6
+            if m.slot == -1
+                m.slot = 25; reverseSpriteY!(game,:hand,false)
+            elseif m.slot == 0
+                m.slot = -1; reverseSpriteY!(game,:hand,true)
+            elseif m.slot < 7
+                m.slot = 0
+            else
+                m.slot -= 6
+            end
         end
     elseif inputs.left.press
         if m.team
-
-
-            return
-        end
-
-        if m.slot == -1
-            return
-        elseif m.slot == 0
-            lockInput!(game)
-            activateCallback!(game,:boxswitch)
-            game.callbacks[:boxswitch].args = (-1,)
-
-            return
-        elseif m.slot%6 == 1
-            m.slot += 5
+            m.slot = m.slot == 1 ? 2 : 1
         else
-            m.slot -= 1
-        end     
+            if m.slot == -1
+                return
+            elseif m.slot == 0
+                lockInput!(game)
+                activateCallback!(game,:boxswitch)
+                game.callbacks[:boxswitch].args = (-1,)
+
+                return
+            elseif m.slot%6 == 1
+                m.slot += 5
+            else
+                m.slot -= 1
+            end
+        end 
     elseif inputs.right.press
         if m.team
-
-
-            return
-        end
-
-        if m.slot == -1
-            return
-        elseif m.slot == 0
-            lockInput!(game)
-            activateCallback!(game,:boxswitch)
-            game.callbacks[:boxswitch].args = (+1,)
-
-            return
-        elseif m.slot%6 == 0
-            m.slot -= 5
+            m.slot = m.slot == 1 ? 2 : 1
         else
-            m.slot += 1
+            if m.slot == -1
+                return
+            elseif m.slot == 0
+                lockInput!(game)
+                activateCallback!(game,:boxswitch)
+                game.callbacks[:boxswitch].args = (+1,)
+
+                return
+            elseif m.slot%6 == 0
+                m.slot -= 5
+            else
+                m.slot += 1
+            end
         end
     end
     
@@ -125,9 +117,9 @@ function inputPC!(game::GameState,inputs::Inputs)
 
     if m.team
         if m.slot == 1
-            moveSprite!(game,:hand,-20,-64,true)
+            moveSprite!(game,:hand,-16,-28,true)
         else
-            moveSprite!(game,:hand,-20,-64,true)
+            moveSprite!(game,:hand,32,-122+24*m.slot,true)
         end
     else
         if m.slot == -1

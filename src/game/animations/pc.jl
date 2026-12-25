@@ -68,6 +68,9 @@ function animTeamDown!(game::GameState,args::Tuple{})
         game.ctrl.input.menu.menupc.team = true
         game.ctrl.input.menu.menupc.slot = 1
 
+        moveSpriteL!(game,:hand,4)
+        reverseSpriteY!(game,:hand,false)
+
         game.callbacks[:teamdown].active = false
         game.n[:teamdown].c = 1
 
@@ -91,6 +94,10 @@ function animTeamUp!(game::GameState,args::Tuple{})
 
     elseif game.n[:teamup].c == 20
         game.ctrl.input.menu.menupc.team = false
+        game.ctrl.input.menu.menupc.slot = -1
+
+        moveSpriteL!(game,:hand,3)
+        reverseSpriteY!(game,:hand,true)
 
         game.callbacks[:teamup].active = false
         game.n[:teamup].c = 1

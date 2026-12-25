@@ -174,12 +174,13 @@ end
 mutable struct MenuPC
     box::Int
     slot::Int
+    boxselected::Int
     selected::Int
     team::Bool
     item::Bool 
 
     function MenuPC()
-        new(1,0,0,false,false)
+        new(1,0,0,0,false,false)
     end
 end
 

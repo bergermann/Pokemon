@@ -34,6 +34,8 @@ function statePCOpen!(game::GameState,args::Tuple{})
     )
 
     loadSpriteSheets!(game,:pcbgs,:pclabels,:pchand,:pcshadow,:pcarrow,:pcslot)
+    loadSpriteSheet!(game,joinpath("menupkmn","icons"),"",:icons,32,32,2; maxsprites=6)
+
 
     createBackground!(game,:bg,   "backgrounds/pc/background.png",-120,-80,1; active=true)
     createBackground!(game,:data, "backgrounds/pc/data.png",      -120,-78,3; active=true)
